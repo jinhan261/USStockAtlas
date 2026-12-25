@@ -2,10 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<!--hj:theme--><script>(function(k,d){var t;try{t=localStorage.getItem('hj-theme')||localStorage.getItem(k)}catch(e){}
+if(t!=='dark'&&t!=='light')t=d||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=t})('us-theme','')</script><!--/hj:theme-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>美股投资全景图 · 从零到系统的小白完全指南</title>
-<meta name="description" content="写给完全没基础的人的美股入门到进阶完全指南：股票/指数/美联储/宏观事件日历/财务报表/估值/交易系统/风险管理，每个概念都有大白话解释。Notion 极简风格。">
+<meta name="description" content="写给完全没基础的人的美股入门到进阶完全指南：股票/指数/美联储/宏观事件日历/财务报表/估值/交易系统/风险管理，每个概念都有大白话解释。">
+<!--hj:meta-->
+<link rel="canonical" href="https://jinhan261.github.io/USStockAtlas/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="HJ Library">
+<meta property="og:title" content="美股投资全景图 · 从零到系统的小白完全指南"><meta property="og:description" content="写给完全没基础的人的美股入门到进阶完全指南：股票/指数/美联储/宏观事件日历/财务报表/估值/交易系统/风险管理，每个概念都有大白话解释。">
+<meta property="og:url" content="https://jinhan261.github.io/USStockAtlas/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<!--/hj:meta-->
 <style>
   :root{
     --bg:#ffffff;--bg2:#fbfbfa;--text:#37352f;--muted:#6b6a64;--faint:#9b9a93;
@@ -72,16 +85,69 @@
   @media(max-width:920px){.sidebar{transform:translateX(-100%);transition:.22s}.sidebar.open{transform:none}.menu{display:block}main{margin-left:0}.reading{padding:0 20px 90px}.cover{padding-top:64px}.cover h1{font-size:33px}.cards{grid-template-columns:1fr}}
   @media print{.sidebar,.menu,.progress{display:none}main{margin:0}.reading{max-width:none}.chapter{break-inside:avoid}body{background:#fff;color:#111}}
 </style>
+<style id="hj-patch">
+/* shared */
+body{text-autospace:normal}
+:root{--hj-focus:var(--green);color-scheme:light;--faint:#787774;--green:#3d7657}
+[data-theme="dark"]{color-scheme:dark;--faint:#8a8a85;--green:#7cbb9a}
+:focus-visible{outline:2px solid var(--hj-focus,currentColor)!important;outline-offset:2px}
+@media (max-width:920px){html{scroll-padding-top:60px}}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.hj-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.hj-scroll.hj-end{-webkit-mask-image:none;mask-image:none}
+.hj-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39}.hj-scrim[hidden]{display:none}
+.hj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--muted);font:16px/1 system-ui;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.hj-fab.on{opacity:.9;pointer-events:auto}
+.hj-resume{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;max-width:86vw;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font:14px/1.3 var(--sans);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.hj-home{display:inline-block;font-size:12px;letter-spacing:.04em;opacity:.75;text-decoration:none;color:inherit}
+.hj-home:hover{opacity:1;text-decoration:underline}
+/* site: USStockAtlas */
+.brand .hj-home{margin-bottom:8px;color:var(--muted)}
+.hj-home-foot{display:block;margin-top:14px;color:var(--muted)}
+.cover .kicker,.eyebrow,.part-eyebrow,.chapter-kicker,.toc-group{font-size:12px}
+.toc-link .toc-n{font-size:12px;width:17px}
+.hj-sub{margin:1px 0 6px}
+.hj-sub a{display:block;padding:3px 9px 3px 34px;font-size:12px;line-height:1.45;color:var(--muted);border-radius:5px}
+.hj-sub a:hover{background:var(--gray-bg);text-decoration:none}
+.hj-sub a.on{color:var(--text);font-weight:600}
+.search input{font:14px var(--sans)}
+.hj-nf{font-size:12px;color:var(--red);padding:4px 2px 0}.hj-nf[hidden]{display:none}
+.cover h1,.prologue h1,.chapter-header h1,.chapter-body h2{text-wrap:balance}
+.chapter-body p,.lead{text-wrap:pretty}
+.chapter-body h3{scroll-margin-top:16px}
+.chapter-body blockquote{padding-left:44px}
+.chapter-body blockquote:before{left:14px;top:13px;background:none;padding:0;line-height:1.75}
+table{min-width:0}
+table:has(th:nth-child(4)){min-width:560px}
+table:has(th:nth-child(5)){min-width:640px}
+@media (max-width:920px){
+  .sidebar{max-width:86vw}
+  .brand{padding-top:56px}
+  .hj-resume{bottom:max(70px,calc(env(safe-area-inset-bottom) + 56px))}
+  .search input{font-size:16px}
+  .chapter-header h1{font-size:26px}
+  .prologue h1{font-size:24px}
+}
+@media print{
+  :root,[data-theme]{--bg:#fff;--bg2:#fff;--text:#111;--muted:#333;--faint:#555;--line:#ccc;--line2:#bbb;--gray-bg:#f4f4f4;--green:#2f5d45;--green-bg:#f4f4f4;--blue:#1f5f85;--red:#a3312d;color-scheme:light}
+  .hj-fab,.hj-scrim,.hj-resume,.hj-home{display:none!important}
+  .chapter{break-inside:auto}
+  .table-wrap{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  table{min-width:0!important;font-size:12px}
+  h1,h2,h3{break-after:avoid}
+  tr,blockquote{break-inside:avoid}
+}
+</style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <button class="menu" id="menu">目录</button>
+  <button class="menu" id="menu" aria-controls="sidebar" aria-expanded="false">目录</button>
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><b>美股投资全景图</b><span>小白完全指南 · 从零到系统</span>
-      <div class="controls"><button id="theme">明暗</button><button id="top">回顶部</button></div>
+    <div class="brand"><a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a><b>美股投资全景图</b><span>小白完全指南 · 从零到系统</span>
+      <div class="controls"><button id="theme" aria-label="切换明暗主题">明暗</button><button id="top">回顶部</button></div>
     </div>
-    <div class="search"><input id="search" placeholder="页内查找，回车继续"></div>
-    <nav class="toc"><div class="toc-group">A · 入门</div><a class="toc-link" href="#chapter-title-01"><span class="toc-n">01</span><span>股票、股市与涨跌：最最基础的事</span></a><a class="toc-link" href="#chapter-title-02"><span class="toc-n">02</span><span>美股是什么：和 A 股的区别、普通人怎么参与</span></a><div class="toc-group">B · 市场</div><a class="toc-link" href="#chapter-title-03"><span class="toc-n">03</span><span>美股 230 年简史：每次危机都在升级市场</span></a><a class="toc-link" href="#chapter-title-04"><span class="toc-n">04</span><span>市场结构与指数：你买的是一种「暴露」</span></a><a class="toc-link" href="#chapter-title-05"><span class="toc-n">05</span><span>价格的三层力量：基本面 × 贴现率 × 仓位流动性</span></a><div class="toc-group">C · 宏观</div><a class="toc-link" href="#chapter-title-06"><span class="toc-n">06</span><span>利率：一切的总开关</span></a><a class="toc-link" href="#chapter-title-07"><span class="toc-n">07</span><span>美联储完全指南</span></a><a class="toc-link" href="#chapter-title-08"><span class="toc-n">08</span><span>一年的宏观事件日历：要盯的不是 365 天</span></a><a class="toc-link" href="#chapter-title-09"><span class="toc-n">09</span><span>宏观数据翻译器：先看「意外」，再看「结构」</span></a><a class="toc-link" href="#chapter-title-10"><span class="toc-n">10</span><span>预期差与「好消息是坏消息」：市场是一台预期机器</span></a><div class="toc-group">D · 公司</div><a class="toc-link" href="#chapter-title-11"><span class="toc-n">11</span><span>看懂一家公司：先讲人话，再看数字</span></a><a class="toc-link" href="#chapter-title-12"><span class="toc-n">12</span><span>三张财务报表：同一家公司的一部电影</span></a><a class="toc-link" href="#chapter-title-13"><span class="toc-n">13</span><span>财务指标与行业换尺子</span></a><a class="toc-link" href="#chapter-title-14"><span class="toc-n">14</span><span>估值：给公司称重，不是猜股价</span></a><a class="toc-link" href="#chapter-title-15"><span class="toc-n">15</span><span>财报研究工作流：从 10-K 到电话会</span></a><div class="toc-group">E · 方法 · 系统 · 纪律</div><a class="toc-link" href="#chapter-title-16"><span class="toc-n">16</span><span>投资大师的决策结构：学结构，不抄持仓</span></a><a class="toc-link" href="#chapter-title-17"><span class="toc-n">17</span><span>信息源：社媒 / X 怎么用而不被带偏</span></a><a class="toc-link" href="#chapter-title-18"><span class="toc-n">18</span><span>选股系统与三套交易系统：漏斗，而不是灵感</span></a><a class="toc-link" href="#chapter-title-19"><span class="toc-n">19</span><span>仓位、止损、期望值与风险管理</span></a><a class="toc-link" href="#chapter-title-20"><span class="toc-n">20</span><span>散户的行为陷阱与复盘：最大的敌人是自己</span></a></nav>
+    <div class="search"><input id="search" type="search" enterkeyhint="search" aria-label="页内查找" placeholder="页内查找，回车继续"><div class="hj-nf" id="hj-nf" role="status" hidden>未找到</div></div>
+    <nav class="toc" aria-label="章节目录"><div class="toc-group">A · 入门</div><a class="toc-link" href="#chapter-title-01"><span class="toc-n">01</span><span>股票、股市与涨跌：最最基础的事</span></a><a class="toc-link" href="#chapter-title-02"><span class="toc-n">02</span><span>美股是什么：和 A 股的区别、普通人怎么参与</span></a><div class="toc-group">B · 市场</div><a class="toc-link" href="#chapter-title-03"><span class="toc-n">03</span><span>美股 230 年简史：每次危机都在升级市场</span></a><a class="toc-link" href="#chapter-title-04"><span class="toc-n">04</span><span>市场结构与指数：你买的是一种「暴露」</span></a><a class="toc-link" href="#chapter-title-05"><span class="toc-n">05</span><span>价格的三层力量：基本面 × 贴现率 × 仓位流动性</span></a><div class="toc-group">C · 宏观</div><a class="toc-link" href="#chapter-title-06"><span class="toc-n">06</span><span>利率：一切的总开关</span></a><a class="toc-link" href="#chapter-title-07"><span class="toc-n">07</span><span>美联储完全指南</span></a><a class="toc-link" href="#chapter-title-08"><span class="toc-n">08</span><span>一年的宏观事件日历：要盯的不是 365 天</span></a><a class="toc-link" href="#chapter-title-09"><span class="toc-n">09</span><span>宏观数据翻译器：先看「意外」，再看「结构」</span></a><a class="toc-link" href="#chapter-title-10"><span class="toc-n">10</span><span>预期差与「好消息是坏消息」：市场是一台预期机器</span></a><div class="toc-group">D · 公司</div><a class="toc-link" href="#chapter-title-11"><span class="toc-n">11</span><span>看懂一家公司：先讲人话，再看数字</span></a><a class="toc-link" href="#chapter-title-12"><span class="toc-n">12</span><span>三张财务报表：同一家公司的一部电影</span></a><a class="toc-link" href="#chapter-title-13"><span class="toc-n">13</span><span>财务指标与行业换尺子</span></a><a class="toc-link" href="#chapter-title-14"><span class="toc-n">14</span><span>估值：给公司称重，不是猜股价</span></a><a class="toc-link" href="#chapter-title-15"><span class="toc-n">15</span><span>财报研究工作流：从 10-K 到电话会</span></a><div class="toc-group">E · 方法 · 系统 · 纪律</div><a class="toc-link" href="#chapter-title-16"><span class="toc-n">16</span><span>投资大师的决策结构：学结构，不抄持仓</span></a><a class="toc-link" href="#chapter-title-17"><span class="toc-n">17</span><span>信息源：社媒 / X 怎么用而不被带偏</span></a><a class="toc-link" href="#chapter-title-18"><span class="toc-n">18</span><span>选股系统与三套交易系统：漏斗，而不是灵感</span></a><a class="toc-link" href="#chapter-title-19"><span class="toc-n">19</span><span>仓位、止损、期望值与风险管理</span></a><a class="toc-link" href="#chapter-title-20"><span class="toc-n">20</span><span>散户的行为陷阱与复盘：最大的敌人是自己</span></a></nav>
   </aside>
   <main>
     <div class="reading">
@@ -95,10 +161,10 @@
       
   <section class="prologue" id="prologue">
     <div class="eyebrow">US STOCKS · 从零到系统</div>
-    <h1 id="prologue-title">这是一份"看得懂"的美股全景图</h1>
-    <p class="lead">这份指南是为<b>完全没有基础的人</b>写的：每一个名词第一次出现都会用大白话解释，配上生活里的类比，再告诉你"它为什么重要、该怎么看、容易踩什么坑"。我们不预测明天涨跌，也不推荐买哪只股票——而是帮你建立一条完整的因果链：<b>钱为什么会变贵，资金为什么换方向，公司怎么把收入变成现金，你凭什么买、又在什么条件下卖。</b></p>
+    <h1 id="prologue-title">这是一份“看得懂”的美股全景图</h1>
+    <p class="lead">这份指南是为<b>完全没有基础的人</b>写的：每一个名词第一次出现都会用大白话解释，配上生活里的类比，再告诉你“它为什么重要、该怎么看、容易踩什么坑”。我们不预测明天涨跌，也不推荐买哪只股票——而是帮你建立一条完整的因果链：<b>钱为什么会变贵，资金为什么换方向，公司怎么把收入变成现金，你凭什么买、又在什么条件下卖。</b></p>
     <div class="cards">
-      <div class="ncard"><div class="ncard-h">读不懂术语？</div><p>不用怕。全文按"先讲是什么 → 为什么 → 怎么看 → 常见坑"展开，名词都有解释和类比。</p></div>
+      <div class="ncard"><div class="ncard-h">读不懂术语？</div><p>不用怕。全文按“先讲是什么 → 为什么 → 怎么看 → 常见坑”展开，名词都有解释和类比。</p></div>
       <div class="ncard"><div class="ncard-h">怎么读这份地图</div><p>完全的新手从第 01 章顺着读；有点基础的人可以直接跳到「宏观」「看懂公司」「交易系统」。</p></div>
       <div class="ncard"><div class="ncard-h">把四种问题分开</div><p>市场怎么形成价格、宏观往哪吹、这家公司好不好、以及——就算判断错了如何活下来。混在一起，是大多数人亏钱的根源。</p></div>
       <div class="ncard"><div class="ncard-h">这不是投资建议</div><p>内容用于认知科普。市场有风险，任何决策请结合自身情况，并以官方与专业意见为准。</p></div>
@@ -509,7 +575,7 @@
 <blockquote>
 <p>给小白的提醒：<strong>对你买股票而言，一只股票在 NYSE 还是 Nasdaq，体验上几乎没差别。</strong> 你在券商 App 里下单，系统会自动帮你路由到对应交易所。区别更多是“招牌不同、风格不同”，不是“操作不同”。不用纠结。</p>
 </blockquote>
-<p>另外，你常听到的“<strong>纳斯达克指数</strong>”(更准确叫 Nasdaq 100 或 Nasdaq Comprehensive)和“<strong>道琼斯指数</strong>”“<strong>标普 500</strong>”是<strong>指数</strong>，不是交易所——指数是用来衡量“一篮子股票整体涨跌”的温度计，这部分本书后面有专门章节讲，这里先记住它们是两码事。</p>
+<p>另外，你常听到的“<strong>纳斯达克指数</strong>”(更准确叫 Nasdaq 100 或 Nasdaq Composite)和“<strong>道琼斯指数</strong>”“<strong>标普 500</strong>”是<strong>指数</strong>，不是交易所——指数是用来衡量“一篮子股票整体涨跌”的温度计，这部分本书后面有专门章节讲，这里先记住它们是两码事。</p>
 <hr>
 <h2 id="c02-6">三、交易时间：美股几点开、几点关？换算成北京时间是几点</h2>
 <p>这是中国投资者最容易懵的地方，因为有时差。</p>
@@ -557,13 +623,13 @@
 <h3 id="c02-11">1. 交易制度：T+0 vs T+1</h3>
 <ul>
 <li><strong>A 股是 T+1</strong>：今天(“T 日”)买入的股票，要等到下一个交易日(“T+1”)才能卖出。当天买、当天不能卖。</li>
-<li><strong>美股是 T+0</strong>:<strong>今天买入的股票，当天就能卖出</strong>，而且理论上一天之内可以反复买卖同一只股票。</li>
+<li><strong>美股是 T+0</strong>：<strong>今天买入的股票，当天就能卖出</strong>，而且理论上一天之内可以反复买卖同一只股票。</li>
 </ul>
 <p>类比：A 股像“今天买的菜得放到明天才能再倒手”，美股像“早上买进、下午就能卖出”。</p>
 <blockquote>
 <p>注意一个常见混淆：这里的“T+0/T+1”说的是<strong>股票什么时候能卖</strong>。还有一个概念是“<strong>交收 / 结算</strong>”——指钱和股票真正过户清算的时间，美股目前是 T+1 结算(2024 年 5 月起从 T+2 缩短到 T+1)。这俩别搞混：能不能当天卖，和钱多久到账，是两件事。</p>
 </blockquote>
-<p>另外，频繁当天买卖在美国有个规则叫 <strong>PDT(Pattern Day Trader，日内交易者)规则</strong>：如果账户资金低于某个门槛(通常是 2.5 万美元)，在 5 个交易日内做超过一定次数的“当天买当天卖”会受到限制。小白基本碰不到，知道有这回事即可。</p>
+<p>另外，频繁当天买卖在美国有个规则叫 <strong>PDT(Pattern Day Trader，日内交易者)规则</strong>：过去，账户资金低于 2.5 万美元时，5 个交易日内做 4 次及以上“当天买当天卖”会受到限制。SEC 已在 2026 年 4 月批准取消这一门槛，新规自 2026 年 6 月 4 日起生效，改为按日内实际风险计算保证金；各券商切换进度不一，以你的券商规定为准。</p>
 <h3 id="c02-12">2. 涨跌停：A 股有，美股(几乎)没有</h3>
 <ul>
 <li><strong>A 股有涨跌停板</strong>：大多数股票一天涨跌幅被限制在 ±10%(创业板、科创板 ±20%,ST 股 ±5%)，到了上限就“封板”不能再动。这是一种“刹车”机制。</li>
@@ -596,7 +662,7 @@
 <p>给小白的提醒：不要因为“这股票才几毛钱、好便宜”就去抄底美股里的<strong>仙股(penny stock，股价极低的小公司股票)</strong>。美股里便宜往往有便宜的原因，退市风险真实存在，买进去可能血本无归。</p>
 </blockquote>
 <h3 id="c02-17">7. 信息披露制度：美股监管严、披露细</h3>
-<p>美股的监管机构是 <strong>SEC(Securities and Exchange Commission，美国证券交易委员会)</strong>，相当于美国的“证监会”。上市公司必须按规定向 SEC 提交大量文件，而且这些文件全部公开，普通人都能在 SEC 的官方数据库 <strong>EDGAR(<a href="http://www.sec.gov" target="_blank" rel="noopener noreferrer">www.sec.gov</a> 上的公开文件系统)</strong> 上免费查到。常见的有：</p>
+<p>美股的监管机构是 <strong>SEC(Securities and Exchange Commission，美国证券交易委员会)</strong>，相当于美国的“证监会”。上市公司必须按规定向 SEC 提交大量文件，而且这些文件全部公开，普通人都能在 SEC 的官方数据库 <strong>EDGAR(<a href="https://www.sec.gov" target="_blank" rel="noopener noreferrer">www.sec.gov</a> 上的公开文件系统)</strong> 上免费查到。常见的有：</p>
 <ul>
 <li><strong>10-K</strong>：年度报告(一整年的详细成绩单和经营情况)。</li>
 <li><strong>10-Q</strong>：季度报告(每季度的成绩单)。</li>
@@ -695,7 +761,7 @@
 <li>普通的指数基金：通常一天只按收盘时的净值结算一次价格，申购赎回有点像“存取”。</li>
 <li><strong>ETF</strong>：你能在交易时间里像买卖一只普通股票那样，随时按市场价买进卖出，代码一输、一键下单。</li>
 </ul>
-<p>类比：普通指数基金像“定期存款，按日结息”;ETF 像“随时能在柜台买卖的现成礼包”。绝大多数小白接触的“标普 500”“纳指 100”产品，买到的其实就是<strong>宽基指数 ETF</strong>。</p>
+<p>类比：普通指数基金像“每天收盘后统一按一个价成交的团购”;ETF 像“随时能在柜台买卖的现成礼包”。绝大多数小白接触的“标普 500”“纳指 100”产品，买到的其实就是<strong>宽基指数 ETF</strong>。</p>
 <p><strong>宽基(broad-based)</strong> 这个词也解释一下：指<strong>覆盖面广、行业分散</strong>的指数(像标普 500 横跨各行各业)，对应的是“窄基”(只盯某一个行业，比如只买半导体、只买生物科技)。宽基 = 一网打尽，窄基 = 专攻一行。</p>
 <h3 id="c02-24">4. 中国人参与美股的两大现实通道(只讲概念)</h3>
 <p>第一种，<strong>通过可以投资美股的境内合规产品</strong>：比如国内一些通过 <strong>QDII(Qualified Domestic Institutional Investor，合格境内机构投资者)</strong> 额度发行的、投资海外市场的基金。你用人民币就能买，本质是基金公司拿着外汇额度替你投到海外。</p>
@@ -781,7 +847,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h2 id="c03-2">1929：史上最大崩盘，逼出了证券法和 SEC</h2>
 <p>整个 1920 年代，美国经济高歌猛进，被称为“咆哮的二十年代”。汽车、收音机、电力普及，新技术让人对未来无限乐观，股市连年大涨。问题出在三个地方，凑齐了一次完美灾难：</p>
 <ol>
-<li><strong>疯狂的杠杆</strong>。当时普通人可以用极低的自有资金(“保证金”)炒股，比如自己只出 10%，剩下 90% 借券商的钱。涨的时候人人是股神；</li>
+<li><strong>疯狂的杠杆</strong>。当时普通人可以用极低的自有资金(“保证金”)炒股，比如自己只出 10%，剩下 90% 借券商的钱。涨的时候人人是股神，可股价只要跌一成，本金就全部赔光；</li>
 <li><strong>几乎为零的信息披露</strong>。公司想说什么说什么，财务数据可以随便美化甚至造假，内部人(管理层、大股东)利用别人不知道的消息提前买卖(“内幕交易”)，散户基本在信息黑箱里裸奔；</li>
 <li><strong>普遍的市场操纵</strong>。大资金联手对敲、拉抬、放假消息(“坐庄”)，把股价炒上天再倒给散户。</li>
 </ol>
@@ -818,7 +884,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>记住这个分工：<strong>SEC 管“信息真不真、规则公不公平”，但不管“股价该不该涨”。</strong> 买亏了不能找 SEC 索赔，但被骗了、遇到造假，可以。</p>
 </blockquote>
 <p>这一轮循环到此完整闭合：创新(新技术)→ 繁荣(咆哮的二十年代)→ 杠杆(保证金炒股)→ 冲击(1929 大崩盘)→ 监管补课(证券法 + SEC)。<strong>这是全书最重要的母版，后面每一次危机都是它的变奏。</strong></p>
-<h2 id="c03-3">1971:Nasdaq 诞生，股票交易从“喊”变成“屏幕上的数字”</h2>
+<h2 id="c03-3">1971：Nasdaq 诞生，股票交易从“喊”变成“屏幕上的数字”</h2>
 <p>时间快进到二战后。美股长期繁荣，但交易方式还很“古典”：纽交所靠的是交易大厅里人挤人、靠“专家”(specialist)撮合、靠手势和喊价。还有一大批不在交易所挂牌的股票，在所谓“场外市场(Over-the-Counter,OTC)”零散交易——价格不透明，你想知道某只股票现在多少钱，得打电话挨个问做市商(market maker，愿意随时报出买价和卖价、用自己存货跟你成交的中间商)。</p>
 <p>1971 年，<strong>Nasdaq(纳斯达克)</strong> 上线。它的全称里那个“AQ”就是 <strong>Automated Quotation，自动报价</strong> 的意思。它<strong>不是一个有物理大厅的交易所，而是一套电子报价系统</strong>：把分散在各处的做市商报价集中显示在屏幕上，谁出的买价高、卖价低，一目了然。</p>
 <blockquote>
@@ -840,7 +906,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p><strong>熔断是什么？</strong> 就像家里电路负荷太大时，保险丝(断路器)会自动跳闸断电，防止烧毁电器。市场熔断，是当股指在短时间内跌幅过大时，<strong>交易所强制暂停全市场交易一段时间</strong>(比如 15 分钟)，让大家“冷静一下、缓口气、看看到底发生了什么”，而不是在恐慌里继续无脑踩踏。</p>
 </blockquote>
-<p>现行的美股熔断是<strong>三级制</strong>(以标普 500 指数当日为基准)：跌 7%(一级)和跌 13%(二级)分别暂停交易 15 分钟；跌到 20%(三级)则当天直接收市。这套机制在 2020 年疫情暴跌时真实触发过多次。它的核心思想是：<strong>给市场装一个“强制冷静”的开关，用时间换理性</strong>——承认人(和机器)在极端恐慌下会失灵，所以预先安排一个暂停键。</p>
+<p>现行的美股熔断是<strong>三级制</strong>(以标普 500 指数相对前一交易日收盘价的跌幅为基准)：跌 7%(一级)和跌 13%(二级)分别暂停交易 15 分钟；跌到 20%(三级)则当天直接收市。这套机制在 2020 年疫情暴跌时真实触发过多次。它的核心思想是：<strong>给市场装一个“强制冷静”的开关，用时间换理性</strong>——承认人(和机器)在极端恐慌下会失灵，所以预先安排一个暂停键。</p>
 <h2 id="c03-5">1995–2002：互联网泡沫，“方向对”不等于“价格对”</h2>
 <p>1990 年代中后期，互联网兴起，一个全新的叙事点燃了市场：“互联网会改变一切”。这个判断<strong>事后看完全正确</strong>——但正是这场泡沫，留下了投资里最反直觉、也最值钱的一课。</p>
 <p>当时的疯狂长这样：只要公司名字带个 “.com”，哪怕没有利润、甚至没有像样的收入，股价也能一飞冲天。市场流行一种“新经济”说法，认为传统的估值方法(比如看公司赚不赚钱)<strong>已经过时</strong>了，该看的是“眼球数”“点击量”“烧钱占领市场的速度”。<strong>纳斯达克指数从 1995 年到 2000 年 3 月涨了约 5 倍，然后在随后两年多里跌掉约 78%</strong>，无数 .com 公司直接归零。</p>
@@ -876,7 +942,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>制度层面，美国通过了 2010 年的<strong>《多德-弗兰克法案》(Dodd-Frank Act)</strong>，大幅加强对银行的监管(比如要求银行留更厚的“资本缓冲”以防再次崩盘)，并设立了专门保护普通金融消费者的机构。</p>
 <p>2008 这一课的深远影响在于：<strong>“低利率 + QE + 前瞻指引”这三件原本属于救火的非常规工具，在之后十多年里几乎变成了常规操作。</strong> 长期的“便宜钱”环境，是理解 2009 年之后那场超长牛市的关键背景——很多资产价格的上涨，与其说是公司变好了，不如说是“重力变小了”。</p>
 <h2 id="c03-7">2020–2022：疫情先踩油门(刺激)，通胀再踩刹车(加息)</h2>
-<p>2020 年初新冠疫情暴发，经济骤停，美股在 2020 年 2–3 月极速崩盘(前面提到的三级熔断就是在这几天触发的)。但这次的反应快得惊人：政府和美联储几乎是<strong>同时把“财政”和“货币”两个油门都踩到底</strong>——</p>
+<p>2020 年初新冠疫情暴发，经济骤停，美股在 2020 年 2–3 月极速崩盘(前面提到的熔断机制就是在 2020 年 3 月被触发的，前后 4 次，都是跌 7% 的一级熔断)。但这次的反应快得惊人：政府和美联储几乎是<strong>同时把“财政”和“货币”两个油门都踩到底</strong>——</p>
 <ul>
 <li><strong>财政刺激</strong>：政府直接给民众发钱(stimulus checks)、给企业大规模补贴和贷款，这叫“财政政策”(政府通过花钱和收税来影响经济);</li>
 <li><strong>货币刺激</strong>：美联储火速降回零利率，并重启大规模 QE。</li>
@@ -892,7 +958,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p><strong>流动性(便宜钱)是潮水，利率是月亮。</strong> 潮水涨的时候(放水、低利率)，几乎所有船都浮起来，你很难分清谁是真本事；潮水退去时(收水、加息)，才知道谁在裸泳。<strong>理解利率周期，是现代投资者的必修课</strong>——这也正是本书 C 篇要花大量篇幅讲“利率总开关”和“美联储”的原因。</p>
 </blockquote>
-<h2 id="c03-8">2023–2026:AI 资本开支、指数集中度、被动资金与零日期权</h2>
+<h2 id="c03-8">2023–2026：AI 资本开支、指数集中度、被动资金与零日期权</h2>
 <p>来到我们身处的当下。把这一段单独拎出来，是因为今天的市场出现了一些<strong>结构性的新特征</strong>，它们是历史循环的最新版本，也藏着新的风险点。我们客观描述这些现象本身，不预测它们接下来会怎样。</p>
 <p><strong>第一，AI 资本开支(CapEx)成为新的繁荣引擎。</strong>
 2023 年生成式 AI 爆发后，以英伟达(芯片)、微软、谷歌、亚马逊、Meta 为代表的大公司，投入天文数字般的资金建设 AI 算力(数据中心、芯片、电力)。这种“为长期能力而砸下的巨额支出”就叫<strong>资本开支(Capital Expenditure,CapEx)</strong>。这轮繁荣的引擎，是实打实的技术变革和巨额真实投入——这点和 2000 年那种“靠 PPT 烧钱”的泡沫有本质区别。但需要警惕的老问题依然在：<strong>技术方向对(AI 确实重要)，不代表当前任何一只相关股票的价格都合理</strong>(回想互联网泡沫那一课)。</p>
@@ -1057,7 +1123,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ul>
 <p>把两者合起来：<strong>公司越值钱、且越多股票能自由交易，它在标普 500 里权重就越大</strong>。所以苹果、微软、英伟达这些万亿巨头单独一家就可能占指数 5%-7%，排名靠后的小公司可能只占 0.01%。</p>
 <blockquote>
-<p>提醒：这意味着标普 500 并非“500 家平起平坐”。前 10 大公司权重之和常年占整个指数三成以上。换句话说，你买“标普 500”，很大一块钱其实押在了少数几家超级巨头身上——这是 2020 年以来很重要的现象，叫<strong>集中度(concentration)</strong>升高。</p>
+<p>提醒：这意味着标普 500 并非“500 家平起平坐”。前 10 大公司权重之和近几年已占到整个指数三成以上(2025 年底接近四成，而 2015 年前后只有两成左右)。换句话说，你买“标普 500”，很大一块钱其实押在了少数几家超级巨头身上——这是 2020 年以来很重要的现象，叫<strong>集中度(concentration)</strong>升高。</p>
 </blockquote>
 <h3 id="c04-5">进出标普 500 有门槛</h3>
 <p>不是想进就能进。标普 500 由一个委员会按规则筛选：公司得是美国注册、市值够大、有足够的流通股、连续盈利等。一只股票被宣布纳入标普 500，往往会引来大量被动资金买入、短期股价跳涨——这就是所谓的“<strong>指数纳入效应</strong>”。</p>
@@ -1066,10 +1132,10 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p><strong>纳斯达克 100(Nasdaq-100, NDX)</strong>，收录的是在纳斯达克交易所上市的、<strong>市值最大的约 100 家非金融公司</strong>。注意两个关键词：<strong>非金融</strong>(不含银行、保险等)、<strong>纳斯达克上市</strong>。</p>
 <p>先解释一下“纳斯达克”。<strong>纳斯达克(Nasdaq)</strong> 是美国一家电子化的证券交易所，历史上以接纳科技、生物、互联网新兴公司著称。所以纳斯达克 100 天然就<strong>科技股权重极高</strong>——苹果、微软、英伟达、谷歌(Alphabet)、亚马逊、Meta 这些科技巨头是它的绝对主力。</p>
 <blockquote>
-<p>一句话理解三者的关系：标普 500 是“美国大公司全家福”，纳斯达克 100 是把里面“科技 + 成长”那一桌单独拎出来放大。</p>
+<p>一句话理解两者的关系：标普 500 是“美国大公司全家福”，纳斯达克 100 是把里面“科技 + 成长”那一桌单独拎出来放大。</p>
 </blockquote>
 <p>这里要解释<strong>成长股(growth stock，成长型公司)</strong>：指的是营收和利润增长很快、市场愿意给高估值的公司，典型就是科技公司。与之相对的是<strong>价值股(value stock，价值型公司)</strong>：成熟、增速慢、但便宜稳健，比如传统工业、银行。</p>
-<p>纳斯达克 100 也是自由流通市值加权，所以同样<strong>高度集中</strong>在头部几家巨头。它的性格是：<strong>弹性大、波动大</strong>。市场情绪好、利率低时，它往往比标普 500 涨得猛；市场恐慌、利率上行时，它也往往跌得更狠。原因下一节讲利率时会说清楚。</p>
+<p>纳斯达克 100 也是自由流通市值加权，所以同样<strong>高度集中</strong>在头部几家巨头。它的性格是：<strong>弹性大、波动大</strong>。市场情绪好、利率低时，它往往比标普 500 涨得猛；市场恐慌、利率上行时，它也往往跌得更狠。原因在第 05、06 章讲贴现率和利率时会说清楚。</p>
 <blockquote>
 <p>易混点：很多人把“纳斯达克 100”和“纳斯达克综合指数(Nasdaq Composite)”搞混。综合指数包含纳斯达克上市的<strong>全部</strong> 3000 多只股票；而纳斯达克 100 只是其中最大的非金融 100 家。新闻里说的“纳指”，有时指综合指数，有时指 100，要看上下文。</p>
 </blockquote>
@@ -1406,7 +1472,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h2 id="c05-1">一、先把“股价”这个词拆开：它到底是什么</h2>
 <p>在讲三层力量之前，我们得先纠正一个最常见的误解。</p>
 <p>很多新手以为：一只股票“涨了 5%”，是因为“很多人买了它”。这句话只对了一半。<strong>股票市场里，每一笔成交都必然同时有一个买方和一个卖方</strong>——你买的那 100 股，正好是另一个人卖给你的。所以从“成交量”角度看，买和卖永远是相等的，不存在“买的人比卖的人多”这种事。</p>
-<p>那价格为什么会动？<strong>价格动的是因为买卖双方的“急迫程度”不一样。</strong></p>
+<p>那价格为什么会动？<strong>价格之所以会动，是因为买卖双方的“急迫程度”不一样。</strong></p>
 <p>举个生活里的例子。假设一个小区里有 10 套房子在卖，挂牌价都是 500 万。突然有个买家特别着急——他孩子下周要上学，必须在这个学区买房。他不愿意慢慢等，就主动加价说“我出 520 万，谁现在卖给我？”。于是有一套房子以 520 万成交了。这一笔成交，就把整个小区的“市场价”往上抬了。注意：这里成交的房子还是一套对一套，买卖数量相等，但<strong>因为买方更急、更愿意往上出价，成交价就涨了</strong>。</p>
 <p>股市里也是一样。专业上把这种机制叫<strong>订单流(Order Flow，即买卖委托单的流动)</strong>。每个想买的人会挂出“我愿意出多少钱买”(这叫<strong>买价 Bid</strong>)，每个想卖的人会挂出“我愿意多少钱卖”(这叫<strong>卖价 Ask</strong>)。当某一方急了、愿意“吃掉”对方挂的单子，价格就朝那个方向走。</p>
 <blockquote>
@@ -1428,7 +1494,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>为什么自由现金流这么重要？因为<strong>一家公司之所以有价值，根本原因就是它未来能不断地、源源不断地产生现金</strong>——这些现金最终可以通过分红(把钱直接发给股东)或回购股票(用公司的钱买回自己的股票，让剩下的股东手里的股份更值钱)回到投资者手里。</p>
 <p>所以，股票投资里有一句被无数大师反复强调的底层逻辑：</p>
 <blockquote>
-<p><strong>一家公司今天的价值，等于它“未来所有年份能产生的自由现金流”加在一起。</strong></p>
+<p><strong>一家公司今天的价值，等于它“未来所有年份能产生的自由现金流”折算成今天的钱之后加在一起。</strong></p>
 </blockquote>
 <p>这就是著名的<strong>现金流贴现模型(DCF,Discounted Cash Flow)</strong>的思想内核(后面我们会解释“贴现”是什么意思)。你不需要现在就会算它，只要先抓住这个直觉：<strong>买股票，本质上是买这家公司未来赚钱能力的一份份额。</strong></p>
 <h3 id="c05-5">基本面是怎么影响股价的：看的是“变化”，不是“现状”</h3>
@@ -1474,7 +1540,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p><strong>这里藏着全书最重要的一根主线：无风险利率，主要由美联储(The Fed)的政策利率和市场对未来利率的预期决定。</strong> 这就是为什么“利率”被称为整个金融市场的“总开关”——它直接决定了贴现率这把“打折尺子”的刻度。(美联储如何调控利率、怎么看懂它的动作，本书宏观部分会专门展开，本章只需要你理解“利率→贴现率→股价”这条传导链。)</p>
 <h3 id="c05-9">贴现率为什么能撼动股价：跷跷板效应</h3>
 <p>现在把第一层和第二层串起来，你就理解了股价波动的一大半奥秘。</p>
-<p>我们说过，资产价格可以用一个直觉公式来理解：</p>
+<p>资产价格可以用一个直觉公式来理解：</p>
 <blockquote>
 <p><strong>资产价格 ≈ 未来现金流 ÷(无风险利率 + 风险溢价 − 增长率)</strong></p>
 </blockquote>
@@ -1568,7 +1634,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h2 id="c05-15">六、新手最容易踩的几个坑</h2>
 <p>理解了三层力量，我们最后把几个常见误区点破，帮你避开新手最容易吃的亏。</p>
 <p><strong>误区一：“涨了就是因为人多在买。”</strong>
-错。每一笔成交买卖数量都相等，价格动的是因为某一方更急。要看的是“急迫程度”和订单流，不是“人数”。</p>
+错。每一笔成交买卖数量都相等，价格会动，是因为某一方更急。要看的是“急迫程度”和订单流，不是“人数”。</p>
 <p><strong>误区二：“公司业绩好，股价就该涨。”</strong>
 不一定。市场交易的是“预期差”。业绩好但不及预期，照样跌。价格里早已包含了大家对“业绩好”的预期。</p>
 <p><strong>误区三：“我看好这家公司，短期跌了一定是市场错了。”</strong>
@@ -1607,7 +1673,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </blockquote>
 <p>这一章我们就从最最基础的地方讲起，慢慢把这套逻辑拼出来。你不需要任何金融背景，我们一步一步来。</p>
 <hr>
-<h2 id="c06-1">一、先问个最朴素的问题：股票到底“值”多少钱？你买一只股票，本质上买的是什么？不是一张花花绿绿的电子凭证，而是<strong>这家公司未来很多很多年里，能给你赚到的钱</strong>。你今天花钱当了股东，图的就是公司将来年年赚钱、把利润分给你(分红)，或者公司越做越大、股价越来越高。</h2>
+<h2 id="c06-1">一、先问个最朴素的问题：股票到底“值”多少钱？</h2>
+<p>你买一只股票，本质上买的是什么？不是一张花花绿绿的电子凭证，而是<strong>这家公司未来很多很多年里，能给你赚到的钱</strong>。你今天花钱当了股东，图的就是公司将来年年赚钱、把利润分给你(分红)，或者公司越做越大、股价越来越高。</p>
 <p>所以，一只股票“应该值多少钱”，理论上等于：<strong>把它未来每一年能赚到/分到的钱，全部加起来。</strong></p>
 <p>听起来很简单。但这里藏着一个关键的坑——</p>
 <p><strong>未来的钱，和今天的钱，不一样值钱。</strong></p>
@@ -1617,7 +1684,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>为什么？因为今天的 100 块，你可以立刻拿去存银行、买国债生息，一年后它会变成 102 块、105 块。反过来说，“一年后的 100 块”，换算到今天，其实只值九十几块。</p>
 <p>这个“未来的钱要打个折，换算回今天”的动作，金融上有个专门的名字，叫<strong>贴现(discounting)</strong>；打折的力度，叫<strong>贴现率(discount rate)</strong>。</p>
 <hr>
-<h2 id="c06-2">二、贴现率：未来的钱，要打几折？我们用一个特别生活化的例子把“贴现率”彻底讲透。</h2>
+<h2 id="c06-2">二、贴现率：未来的钱，要打几折？</h2>
+<p>我们用一个特别生活化的例子把“贴现率”彻底讲透。</p>
 <h3 id="c06-3">一张欠条的故事</h3>
 <p>假设你的朋友跟你借钱，写了张欠条：<strong>“一年后还你 100 元。”</strong></p>
 <p>这张欠条今天值多少钱？答案是：<strong>取决于市场利率有多高。</strong></p>
@@ -1630,7 +1698,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p><strong>欠条上写的钱没变(还是 100 元)，你朋友的还款能力也没变，变的只有市场利率——可仅仅因为利率上升，这张欠条“今天的价值”就缩水了。</strong></p>
 </blockquote>
 <p>这就是贴现率的全部秘密：<strong>利率越高，“未来的钱”折算回今天时，被砍得越狠。</strong> 利率，就是那把“折扣的剪刀”；剪刀越锋利(利率越高)，未来的钱被剪掉的越多。</p>
-<h3 id="c06-4">那这跟股票有什么关系？关系大了。</h3>
+<h3 id="c06-4">那这跟股票有什么关系？</h3>
+<p>关系大了。</p>
 <p><strong>股票，本质上就是一张“超长期、会持续付钱的欠条”。</strong></p>
 <p>普通欠条只承诺还你一次钱；股票则承诺(理论上)在未来无限多个年份里，持续给你带来利润和分红。所以给一只股票估值，做的事情就是：把它未来第 1 年、第 2 年、第 3 年……一直到很多很多年后能赚的钱，<strong>每一笔都用贴现率打折，再全部加起来</strong>。</p>
 <p>这套方法在金融上叫<strong>现金流贴现模型(Discounted Cash Flow，简称 DCF)</strong>，是给公司估值最经典的底层框架。你现在不用记公式，只要记住那个画面就行：</p>
@@ -1725,7 +1794,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ul>
 <p><strong>同样的利率变动，砸在不同“成熟度”的公司上，后果天差地别。</strong> 这就是为什么每次美联储一有加息/降息的风吹草动，科技股总是反应最剧烈的那一个。理解了这一点，你就理解了过去几年 AI 板块“利率敏感、上蹿下跳”的内在逻辑。</p>
 <hr>
-<h2 id="c06-12">六、通胀：为什么“物价涨”通常对股市是利空？新手常有个误会：“东西涨价，公司不是能多赚钱吗？对股票应该是好事吧？” 这个直觉只对了一小半，而且通常会被一个更大的力量盖过去。我们说清楚。</h2>
+<h2 id="c06-12">六、通胀：为什么“物价涨”通常对股市是利空？</h2>
+<p>新手常有个误会：“东西涨价，公司不是能多赚钱吗？对股票应该是好事吧？” 这个直觉只对了一小半，而且通常会被一个更大的力量盖过去。我们说清楚。</p>
 <p>先定义。<strong>通胀(inflation，通货膨胀)</strong>，就是“钱变毛了”——同样的钱，能买的东西变少了，整体物价在持续上涨。衡量通胀最常用的两个指标，一个叫 <strong>CPI(Consumer Price Index，消费者物价指数)</strong>，一个叫 <strong>PCE(Personal Consumption Expenditures，个人消费支出物价指数)</strong>；后者是美联储官方最看重的那个。(这些指标具体怎么读、怎么“翻译”，留到后面的“数据翻译器”那一章细讲。)</p>
 <p>高通胀为什么通常是利空？两个层面：</p>
 <p><strong>第一层(直接的):</strong> 物价飞涨会侵蚀公司的真实利润，也削弱普通人的购买力——东西太贵，大家就少买了，公司的生意反而难做。</p>
@@ -1756,10 +1826,11 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p>生活类比：名义利率是你工资条上“涨了多少”，实际利率是“涨完之后，你实际能多买几斤肉”。物价要是涨得比工资还快，你名义上加薪了，实际生活反而更紧巴。</p>
 </blockquote>
-<h3 id="c06-15">为什么投资者要在意这个区别？因为<strong>真正驱动经济和资产价格的，是实际利率，不是名义利率。</strong></h3>
+<h3 id="c06-15">为什么投资者要在意这个区别？</h3>
+<p>因为<strong>真正驱动经济和资产价格的，是实际利率，不是名义利率。</strong></p>
 <ul>
 <li>当名义利率很高、但通胀也很高时(实际利率不高)，钱实际上没那么“贵”，经济和股市的压力没看上去那么大。</li>
-<li>当美联储把名义利率压住、通胀又往下走时，<strong>实际利率会悄悄上升</strong>——这其实是在收紧，会给股票(尤其成长股)带来你从名义数字上看不出来的压力。</li>
+<li>当美联储把名义利率按在原地不动、通胀又往下走时，<strong>实际利率会悄悄上升</strong>——这其实是在收紧，会给股票(尤其成长股)带来你从名义数字上看不出来的压力。</li>
 </ul>
 <p>所以，看到新闻里某个利率数字时，聪明的做法是多问一句：<strong>“这是名义的，那扣掉通胀之后，实际利率是多少？”</strong> 这一问，常常能让你看见别人看不见的东西。专业投资者尤其紧盯一个叫 <strong>TIPS(Treasury Inflation-Protected Securities，通胀保值国债)</strong> 收益率的东西，因为它直接反映的就是“实际利率”。这个先有个印象就好。</p>
 <hr>
@@ -1866,10 +1937,11 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>记住这个区分：</strong> 你在新闻里看到的“美联储主席”(如鲍威尔 Jerome Powell)是理事会主席，也是 FOMC 主席；而“某某联储主席”(如“亚特兰大联储主席”)指的是 12 家地区分行的负责人。两者级别不同，但都会公开讲话、都会被市场盯着听。</p>
+<p><strong>记住这个区分：</strong> 你在新闻里看到的“美联储主席”(2026 年 5 月前是鲍威尔 Jerome Powell，之后是沃什 Kevin Warsh)是理事会主席，也是 FOMC 主席；而“某某联储主席”(如“亚特兰大联储主席”)指的是 12 家地区分行的负责人。两者级别不同，但都会公开讲话、都会被市场盯着听。</p>
 </blockquote>
 <hr>
-<h2 id="c07-4">二、美联储的“双重使命”：它到底在为什么操心？理解美联储的一切行为，都要从它的<strong>法定使命(mandate)</strong>说起。美国国会给它定了两个核心目标，合称<strong>“双重使命(dual mandate)”</strong>:</h2>
+<h2 id="c07-4">二、美联储的“双重使命”：它到底在为什么操心？</h2>
+<p>理解美联储的一切行为，都要从它的<strong>法定使命(mandate)</strong>说起。美国国会给它定了两个核心目标，合称<strong>“双重使命(dual mandate)”</strong>:</p>
 <h3 id="c07-5">2.1 使命一：最大化就业(Maximum Employment)</h3>
 <p>就是<strong>让尽可能多的人有工作</strong>——经济足够热、企业愿意招人、失业率维持较低水平。</p>
 <blockquote>
@@ -1892,9 +1964,10 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>所以当你看到“美联储陷入两难”的新闻，通常就是这两个使命在打架：通胀还高(该加息)，但就业已走弱(该降息)，它到底听谁的？这种纠结，正是市场波动的源头。</p>
 <hr>
 <h2 id="c07-8">三、联邦基金利率：美联储手里那个“总开关”</h2>
-<h3 id="c07-9">3.1 它到底是什么利率？美联储调控经济的<strong>最主要工具</strong>，叫<strong>联邦基金利率(federal funds rate)</strong>。这是整章最重要的概念之一，务必搞懂。</h3>
+<h3 id="c07-9">3.1 它到底是什么利率？</h3>
+<p>美联储调控经济的<strong>最主要工具</strong>，叫<strong>联邦基金利率(federal funds rate)</strong>。这是整章最重要的概念之一，务必搞懂。</p>
 <p>先看字面：它<strong>不是</strong>你去银行贷款买房的利率，<strong>也不是</strong>你存钱拿到的利率。它是——<strong>商业银行之间互相借钱(隔夜拆借)的利率</strong>。</p>
-<p>为什么银行之间要互相借钱？因为法律规定每家银行每天结束营业时，得在美联储账户里留够一定数量的钱(叫“准备金”)。当天钱不够的就向钱多的借一笔“过夜”，第二天还。这笔“过夜借钱”收的利息，就是联邦基金利率。</p>
+<p>为什么银行之间要互相借钱？因为银行之间每天的支付结算，都要用各自存在美联储账户里的钱(叫“准备金”)来完成，监管和自身的流动性管理也要求它们留足这笔钱(过去法律还规定了最低比例，这一法定要求已在 2020 年 3 月降为零)。当天钱不够的就向钱多的借一笔“过夜”，第二天还。这笔“过夜借钱”收的利息，就是联邦基金利率。</p>
 <blockquote>
 <p>生活类比：小区里很多家庭(银行)，每家每晚口袋得留够 100 块现金。李家少了 50 块，就向多了 50 块的张家借，明早还、付点利息。<strong>美联储就是那个规定“这利息大概该收多少”的小区物业。</strong></p>
 </blockquote>
@@ -1904,7 +1977,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p>一句话：<strong>联邦基金利率是“钱的批发价”。它一动，整条价格链都会跟着动。</strong></p>
 </blockquote>
-<h3 id="c07-11">3.3 这个利率怎么传导到你我的生活和股市？为什么一个“银行之间过夜借钱的利率”，能影响整个经济和股市？因为它是所有其他利率的“地基”。它一上涨：</h3>
+<h3 id="c07-11">3.3 这个利率怎么传导到你我的生活和股市？</h3>
+<p>为什么一个“银行之间过夜借钱的利率”，能影响整个经济和股市？因为它是所有其他利率的“地基”。它一上涨：</p>
 <ol>
 <li><strong>银行间借钱贵了</strong> → 放给企业和个人的贷款也跟着贵 → 你的房贷、车贷、信用卡利率上升；</li>
 <li><strong>企业借钱扩张成本上升</strong> → 更不愿投资、招人 → 经济降温；</li>
@@ -1912,7 +1986,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <li><strong>最关键的一条</strong>：它抬高<strong>“贴现率”</strong>，直接压低股票的估值(下面细讲)。</li>
 </ol>
 <blockquote>
-<p>这条传导链是宏观部分的核心主线，<strong>第六章《利率总开关》会讲到底</strong>；这里你先记住：<strong>联邦基金利率是美联储拧动整个经济的总阀门。</strong></p>
+<p>这条传导链是宏观部分的核心主线，<strong>上一章(第 06 章《利率：一切的总开关》)已经讲透</strong>；这里你只需记住：<strong>联邦基金利率是美联储拧动整个经济的总阀门。</strong></p>
 </blockquote>
 <h3 id="c07-12">3.4 为什么加息/降息会撼动股市？(简版)</h3>
 <p>先给你一个能立刻用的直觉——<strong>核心是贴现率(discount rate)</strong>。一只股票今天值多少钱，本质上等于“它未来每一年能赚到的钱，折算到今天的总和”。为什么要“折算”？因为<strong>未来的 1 块钱不如今天的 1 块钱值钱</strong>——今天的钱能存银行生息。这个“打折力度”就是贴现率，跟着市场利率走。</p>
@@ -1923,7 +1997,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>而且<strong>科技、成长股对利率最敏感</strong>——它们的利润大头在“很多年以后”(比如一家 AI 公司，是用它三五年后才能赚到的钱来估值的)。利率这把“打折剪刀”对越遥远的未来现金流剪得越狠，所以同样幅度的加息，对成长股的打击远大于“今年就赚钱”的传统价值股。这就是为什么每次议息，纳斯达克往往波动最剧烈。</p>
 <hr>
 <h2 id="c07-13">四、FOMC：真正“开会定利率”的核心小组</h2>
-<h3 id="c07-14">4.1 FOMC 是什么？谁在投票？利率不是美联储主席一个人拍板的，而是由<strong>联邦公开市场委员会(Federal Open Market Committee，简称 FOMC)</strong>投票决定的。</h3>
+<h3 id="c07-14">4.1 FOMC 是什么？谁在投票？</h3>
+<p>利率不是美联储主席一个人拍板的，而是由<strong>联邦公开市场委员会(Federal Open Market Committee，简称 FOMC)</strong>投票决定的。</p>
 <blockquote>
 <p>“公开市场操作”是指美联储通过在公开市场上买卖国债等证券来调节货币供应——这是它执行利率政策的具体手段，所以这个委员会以此命名。</p>
 </blockquote>
@@ -1964,7 +2039,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ul>
 <p><strong>新手最易忽略的一点：</strong> 即便这次“按兵不动”(利率不变)，市场也可能剧烈波动——因为<strong>决议声明的措辞变化</strong>本身就是信息。比如把“通胀仍然偏高”改成“通胀正在缓和”，哪怕利率没动，市场也会立刻解读为“下次可能要降息了”。</p>
 <h3 id="c07-16">4.3 2026 年 8 次 FOMC 会议的具体日期</h3>
-<p>把这 8 个日期标进你自己的日历，在这些日子前后控制好仓位：</p>
+<p>下面以 2026 年为例(这 8 次会议已全部开完；2027 年的日程有调整，请以 federalreserve.gov 公布的最新日程为准)。每年都可以照这样把会议日期标进自己的日历，在这些日子前后控制好仓位：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2045,7 +2120,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <li><strong>看分布</strong>：点挤在一起=意见一致、路径明确；散得开=分歧大、不确定性高。</li>
 <li><strong>看相比上次“上移”还是“下移”</strong>：整体<strong>上移</strong>(预测利率更高)= 偏<strong>鹰派(hawkish)</strong>，通常利空；整体<strong>下移</strong>= 偏<strong>鸽派(dovish)</strong>，通常利多。</li>
 </ol>
-<h3 id="c07-21">5.3 “鹰派 hawkish”和“鸽派 dovish”到底什么意思？这是财经新闻里出现频率极高的一对词，一定要分清：</h3>
+<h3 id="c07-21">5.3 “鹰派 hawkish”和“鸽派 dovish”到底什么意思？</h3>
+<p>这是财经新闻里出现频率极高的一对词，一定要分清：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2105,7 +2181,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h2 id="c07-27">八、Jackson Hole 年会：盛夏里的“政策风向标”</h2>
 <h3 id="c07-28">8.1 是什么</h3>
 <p><strong>Jackson Hole(杰克逊霍尔)全球央行年会</strong>，是由<strong>堪萨斯城联储(Kansas City Fed)</strong>主办的年度学术研讨会，每年<strong>8 月底</strong>在怀俄明州杰克逊霍尔山区举行(2026 年为 <strong>8 月 27–29 日</strong>)。它把全球各大央行行长、顶尖经济学家聚到一起发表演讲——听着像“学术夏令营”，但它常常是<strong>重大货币政策信号的发布窗口</strong>。</p>
-<h3 id="c07-29">8.2 为什么一个“学术会议”如此被市场重视？关键在<strong>时机</strong>。8 月底正处“信息真空期”：夏季财报季基本结束、重要数据稀少，市场相对平静。这时主席的演讲就成了少有的、能集中释放政策信号的舞台，所以全市场都竖耳听。</h3>
+<h3 id="c07-29">8.2 为什么一个“学术会议”如此被市场重视？</h3>
+<p>关键在<strong>时机</strong>。8 月底正处“信息真空期”：夏季财报季基本结束、重要数据稀少，市场相对平静。这时主席的演讲就成了少有的、能集中释放政策信号的舞台，所以全市场都竖耳听。</p>
 <h3 id="c07-30">8.3 载入史册的真实案例：2010 年的 QE2 信号</h3>
 <p>最经典的例子发生在<strong>2010 年 8 月 27 日</strong>：时任主席<strong>伯南克(Ben Bernanke)</strong>在杰克逊霍尔发表《经济前景与货币政策》演讲，<strong>暗示可能启动第二轮量化宽松(QE2)</strong>。美联储官网原文大意是“如果 FOMC 选择实施，进一步购买长期证券将能有效地进一步放松金融环境”。这被理解为“美联储要继续放水救经济”，据 CBS MoneyWatch 报道，此后股市一路上扬，<strong>到 2011 年 4 月底涨了约 28%</strong>。</p>
 <blockquote>
@@ -2144,7 +2221,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h3 id="c07-37">10.3 QT(缩表)：把放出去的水抽回来</h3>
 <p><strong>QT</strong> 全称 <strong>Quantitative Tightening</strong>(量化紧缩/缩表)，是 QE 的反向操作：让之前买入的债券<strong>到期后不再续买</strong>(或主动卖出)，把当年注入的现金<strong>慢慢抽回</strong>，缩小自己的资产负债表(故称“缩表”)。</p>
 <blockquote>
-<p>生活类比：QE 是往池子灌水，QT 就是<strong>拔掉池塞、慢慢放水</strong>，把多余流动性抽走。</p>
+<p>生活类比：QE 是往池子灌水，QT 就是<strong>拔掉池塞、慢慢把水排走</strong>，把多余流动性抽回去。</p>
 </blockquote>
 <p><strong>传导链条</strong>:QT → 流动性减少 + 长期利率有上行压力 → 股票失去部分“水位支撑”→ <strong>整体偏利空</strong>，构成一种持续而温和的压力。</p>
 <h3 id="c07-38">10.4 四种工具速查表</h3>
@@ -2177,7 +2254,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </tr>
 <tr>
 <td><strong>QT 缩表</strong></td>
-<td>放水/抽水</td>
+<td>抽水</td>
 <td>让债券到期不续、抽走流动性</td>
 <td>利空(流动性收紧的温和压力)</td>
 </tr>
@@ -2207,7 +2284,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>你不需要预测美联储下一步(连华尔街顶尖的人都常猜错)。你只需要<strong>理解它的逻辑、看懂它的语言、提前知道它的日程，然后在高波动的事件日管住手、不豪赌、不加杠杆</strong>。把议息当成“已知会有风浪的日子”——提前系好安全带，而不是冲上去和浪搏斗。这，就是普通人面对美联储最聪明的姿势。</p>
 </blockquote>
 <hr>
-<p>读完这章，你应该能看懂绝大多数关于美联储的财经新闻了：从“FOMC 议息”“点阵图转鹰”“发布会措辞鸽派”，到“启动 QT 缩表”。记住那条贯穿始终的主线——<strong>美联储控制钱的价格(利率)，钱的价格通过贴现率决定所有资产的估值。</strong> 接下来，第六章会把“利率如何精确决定股价”拆得更细；美联储所“依赖”的那些数据(就业、通胀)长什么样、怎么读，会在后面的数据章节继续展开。</p>
+<p>读完这章，你应该能看懂绝大多数关于美联储的财经新闻了：从“FOMC 议息”“点阵图转鹰”“发布会措辞鸽派”，到“启动 QT 缩表”。记住那条贯穿始终的主线——<strong>美联储控制钱的价格(利率)，钱的价格通过贴现率决定所有资产的估值。</strong> 前面第 06 章已经把“利率如何精确决定股价”拆细讲过；美联储所“依赖”的那些数据(就业、通胀)长什么样、怎么读，会在后面的数据章节继续展开。</p>
 </div>
     </article>
     <article class="chapter" id="chapter-08">
@@ -2231,8 +2308,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p>生活类比：朋友答应“一年后还你 100 元”。如果银行利率是 2%，这张欠条今天大约值 98 元；但如果利率涨到 5%，它今天只值约 95 元。<strong>钱没变、欠条没变，只因为利率上升，它“今天的价值”就缩水了。</strong> 一只股票，本质上就是一张“未来会持续付钱给你”的超长期欠条。</p>
 </blockquote>
-<p>所以你看，利率一动，所有股票的“今天价值”都跟着动。<strong>利率是整个股市估值的“总开关”</strong>(这个开关本身如何运作、美联储如何决策，本书第 06、07 章会专门深讲)。</p>
-<p>而我们这一章要盯的几乎所有事件——就业、通胀、增长——市场之所以紧张，<strong>根本原因都是在猜：这个数据出来后，美联储下一步会怎么动利率？</strong> 数据是“果”，利率预期才是市场真正交易的“因”。<strong>记住这条链，你就能解释 90% 看起来“反直觉”的市场反应</strong>(比如后面会讲到的“就业太好，股票反而大跌”)。</p>
+<p>所以你看，利率一动，所有股票的“今天价值”都跟着动。<strong>利率是整个股市估值的“总开关”</strong>(这个开关本身如何运作、美联储如何决策，本书第 06、07 章已专门讲过)。</p>
+<p>而我们这一章要盯的几乎所有事件——就业、通胀、增长——市场之所以紧张，<strong>根本原因都是在猜：这个数据出来后，美联储下一步会怎么动利率？</strong> 数据是“因”，利率预期的变化是“果”，而市场真正交易的正是这个“果”。<strong>记住这条链，你就能解释 90% 看起来“反直觉”的市场反应</strong>(比如后面会讲到的“就业太好，股票反而大跌”)。</p>
 <p>还有一个小知识点你现在就要建立：<strong>科技股、成长股对利率最敏感</strong>，因为成长型公司的利润大头在“很多年以后”。</p>
 <blockquote>
 <p>生活类比：把价值股(现在就稳定盈利、分红的成熟公司)想象成“今年就开花结果的速生菜”；把成长股(现在不太赚钱、押注未来爆发的公司，比如很多 AI 公司)想象成“十年后才挂果的果树”。利率上升这把“打折剪刀”，对越遥远的未来现金流剪得越狠。所以同样幅度的加息，对成长股估值的打击远比对价值股大。</p>
@@ -2371,7 +2448,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <li><strong>三者都在月度上午 8:30(ET)发布。</strong> 高于预期通常利空，低于预期通常利好。</li>
 </ul>
 <blockquote>
-<p>一句话区分：PPI 是上游“工厂出厂价”(领先);CPI 是中游“老百姓买东西的价”(市场最敏感、最快);PCE 是美联储官方的“标准答案”(最权威)。</p>
+<p>一句话区分：PPI 是上游“工厂出厂价”(领先);CPI 是下游“老百姓买东西的价”(市场最敏感、最快);PCE 是美联储官方的“标准答案”(最权威)。</p>
 </blockquote>
 <hr>
 <h2 id="c08-16">五、经济增长数据：看的是“冷热是否合适”</h2>
@@ -2428,13 +2505,14 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>(关于“超预期却下跌”背后的“预期差”“提前定价”机制——比如英伟达财报全面超预期次日却暴跌的著名案例——本书第 10 章会专门深讲。)</p>
 <hr>
 <h2 id="c08-22">七、容易被忽略、却很重要的几类事件</h2>
-<h3 id="c08-23">美国国债拍卖(Treasury auctions)—— 为什么“遇冷”会打压股市？这是新手最容易忽略、却越来越重要的一类。美国政府花钱靠“借债”，即发行国债(Treasury)，由财政部定期拿出来“拍卖”给投资者。</h3>
+<h3 id="c08-23">美国国债拍卖(Treasury auctions)—— 为什么“遇冷”会打压股市？</h3>
+<p>这是新手最容易忽略、却越来越重要的一类。美国政府花钱靠“借债”，即发行国债(Treasury)，由财政部定期拿出来“拍卖”给投资者。</p>
 <p><strong>关键逻辑</strong>：拍卖“遇冷”——也就是<strong>买家不踊跃(中标利率高于预期、bid-to-cover 投标倍数低)——会推高国债收益率，而收益率(利率)一升，就通过前面那条主线打压股市</strong>。</p>
 <blockquote>
 <p>生活类比：政府摆摊卖“欠条”，买的人少就得给更高利息才卖得掉；利息(收益率)一涨，股票这张“风险欠条”就相对没那么香了。</p>
 </blockquote>
 <ul>
-<li><strong>真实案例</strong>:2025 年 5 月 21 日，一场 200 亿美元的 20 年期国债拍卖，中标收益率高达 5.047%(高于前月的 4.810%)，投标倍数只有 2.46(前月 2.63)——典型“遇冷”(据财政部 TreasuryDirect 数据)。CME Group 报道当天“股市也走低，因为这场令人失望的债券拍卖导致市场利率跳升”。这还是穆迪下调美国主权评级后的首场长债拍卖，生动展示了“借债太多 + 需求疲软”如何快速传导到股市。</li>
+<li><strong>真实案例</strong>:2025 年 5 月 21 日，一场 160 亿美元的 20 年期国债拍卖，中标收益率高达 5.047%(高于前月的 4.810%)，投标倍数只有 2.46(前月 2.63)——典型“遇冷”(据财政部 TreasuryDirect 数据)。CME Group 报道当天“股市也走低，因为这场令人失望的债券拍卖导致市场利率跳升”。这还是穆迪下调美国主权评级后的首场长债拍卖，生动展示了“借债太多 + 需求疲软”如何快速传导到股市。</li>
 <li><strong>散户关注度</strong>:★★★</li>
 </ul>
 <h3 id="c08-24">债务上限 vs 政府关门 —— 务必分清这两件事</h3>
@@ -2717,7 +2795,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ol>
 <h3 id="c08-32">第四步：认清两个时间盲区</h3>
 <ul>
-<li><strong>盘前 8:30 的数据(CPI、NFP)公布时，美股还没开盘</strong>，唯一能交易的是期货市场，波动极其剧烈，新手不必在这个时段操作。</li>
+<li><strong>盘前 8:30 的数据(CPI、NFP)公布时，美股正常交易时段还没开盘</strong>，只能在期货和流动性较差的盘前交易(pre-market)里成交，波动极其剧烈，新手不必在这个时段操作。</li>
 <li><strong>盘后(after-hours)的财报“第一反应”常被随后的电话会(管理层指引)逆转</strong>，且盘后流动性差、容易被“假动作”带偏。多数散户最好等次日正常时段、信息消化后再决策。</li>
 </ul>
 <h3 id="c08-33">最后，一个心态上的提醒</h3>
@@ -2772,7 +2850,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p><strong>PCE 是什么(Personal Consumption Expenditures Price Index)?</strong> 它也是衡量物价上涨的指标，但由<strong>经济分析局(Bureau of Economic Analysis，简称 BEA，官网 bea.gov)</strong>发布，藏在每月的“个人收入与支出”(Personal Income and Outlays)报告里。同样有<strong>核心 PCE(Core PCE，剔除食品能源)</strong>。</p>
 <p><strong>这里有个关键事实，记住它你就超过大多数散户了：</strong></p>
 <blockquote>
-<p><strong>美联储官方最看重的通胀指标，不是 CPI，而是核心 PCE(Core PCE)。</strong> 美联储那个著名的“2% 通胀目标”，就是以 PCE 来定义的(自 2000 年起)。</p>
+<p><strong>美联储官方最看重的通胀指标，不是 CPI，而是核心 PCE(Core PCE)。</strong> 美联储那个著名的“2% 通胀目标”，就是以 PCE 来定义的(美联储自 2000 年起改用 PCE 作为主要通胀口径，2012 年正式确立 2% 目标)。</p>
 </blockquote>
 <p>那为什么市场对 CPI 反应更大？因为 <strong>CPI 早发布两周</strong>，是市场“第一时间能拿到的答卷”，而 PCE 出来时，市场早就根据 CPI 和 PPI“猜得八九不离十”了，所以 PCE 公布时的“意外”通常更小。</p>
 <p><strong>CPI 和 PCE 有什么区别？</strong> 简单说：</p>
@@ -2889,7 +2967,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>类比：GDP 是看后视镜(已经发生的),PMI 是问司机“前面路况怎么样”(对未来的感受)。</p>
 </blockquote>
 <p><strong>市场敏感度：★★★。</strong> 尤其当 PMI 跌破 50、或者从 50 上下掉头时，市场会很警觉。</p>
-<h3 id="c09-14">3. GDP(国内生产总值)——经济的“年度成绩总分”</h3>
+<h3 id="c09-14">3. GDP(国内生产总值)——经济的“季度成绩总分”</h3>
 <p><strong>GDP 是什么(Gross Domestic Product，国内生产总值)?</strong> 一个国家在一段时间内生产的所有最终商品和服务的总价值——衡量经济规模和增长最权威的指标。由 BEA 发布，<strong>按季度</strong>公布。</p>
 <p>有个细节新手要知道：<strong>同一个季度的 GDP，会公布三次</strong>，数据越来越准：</p>
 <ul>
@@ -3078,7 +3156,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </blockquote>
 <p>这一章我们把它从头讲透：什么是预期、什么是预期差、为什么会出现“好消息是坏消息”、何时这条规律又反过来，以及怎么用 VIX“恐慌指数”读市场的情绪温度。读完这章，过去那些让你抓狂的“反常”反应，你都能一眼看穿。</p>
 <hr>
-<h2 id="c10-1">一、先建立最核心的直觉：考 85 分的优等生为什么挨批？我们用一个你一定有过切身体会的场景开场。</h2>
+<h2 id="c10-1">一、先建立最核心的直觉：考 85 分的优等生为什么挨批？</h2>
+<p>我们用一个你一定有过切身体会的场景开场。</p>
 <p>班上有两个学生。</p>
 <ul>
 <li><strong>小明</strong>，平时一直在 60 分上下徘徊。这次月考考了 <strong>75 分</strong>，回到家全家欢呼，妈妈当场奖励一顿火锅。</li>
@@ -3247,7 +3326,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h3 id="c10-15">为什么？因为预期早被“拉满”了</h3>
 <p>这就是本章框架的终极考题。我们用前面学的工具拆解：</p>
 <p><strong>第一，预期被推到了天上。</strong> 财报公布前，英伟达股价已经累计上涨了约 300%，市场把它当成“AI 时代永远不会让人失望的学霸”。这就好比小强，大家事先就笃定他这次“必然考 99 分”。consensus 这个明面上的“及格线”(662 亿营收)只是台面数字，市场内心暗暗押的“隐含预期”，其实远比这高——大家想看的是“炸裂式的、远超想象的”超预期。</p>
-<p><strong>第二，期权市场已“剧透”了大家的胃口。</strong> 财报前，期权市场(交易“押注股价波动”的市场)隐含的预期波动只有约 ±5.6%。换句话说，<strong>市场早把“会有一份很棒的财报”这件事 price in 进了股价</strong>。一份“很棒”已不够，必须“棒到突破所有人想象”才能让股价再涨。</p>
+<p><strong>第二，期权市场已“剧透”了大家的胃口。</strong> 财报前，期权市场(交易“押注股价波动”的市场)隐含的财报后波动约为 ±5.6%——市场本来就在为一次不小的单日波动做准备(次日 5.46% 的跌幅恰好落在这个范围内)。而股价此前的大涨，说明<strong>“会有一份很棒的财报”这件事早已被 price in 进了股价</strong>。一份“很棒”已不够，必须“棒到突破所有人想象”才能让股价再涨。</p>
 <p><strong>第三，实际结果只是“很棒”，没能“棒到突破想象”。</strong> 营收只超约 3%(681 vs 662)，在被拉满的预期面前根本不够看。于是没能制造出“超出已 price in 部分的额外惊喜”→ 相对于“隐含的天价预期”反而形成了<strong>负向预期差</strong>→ 提前埋伏的资金“卖事实”获利了结 → 股价大跌。</p>
 <blockquote>
 <p>一句话点破：<strong>英伟达不是“考差了”，而是“考得不够吓人”。</strong> 当一只股票的预期被拉到极致，“超预期”本身就成了它必须翻越的高墙——再好的成绩，只要没能突破那道被市场拉满的隐形高墙，股价照样跌。这就是“buy the rumor, sell the news”在明星股上最生动的演绎。</p>
@@ -3295,7 +3374,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p>作为参照，在 2008 年全球金融危机和 2020 年新冠疫情爆发时，VIX 都曾一度<strong>飙破 80</strong>——那是市场极度恐慌、几近崩溃的读数。平时，VIX 大多数时间待在 15–25 这个“正常”区间里晃悠。</p>
 <h3 id="c10-19">VIX 的三个关键特性(读懂它的钥匙)</h3>
 <p>光看数字还不够，你得理解 VIX 的三个“脾气”:</p>
-<p><strong>1. 它和股市通常“反向而行”。</strong> 股市大跌时，恐慌情绪升温，VIX 飙升；股市平稳上涨时，大家放松，VIX 回落。所以 VIX 常被当作股市的“反向晴雨表”——绿肥红瘦时它窜，歌舞升平时它趴。</p>
+<p><strong>1. 它和股市通常“反向而行”。</strong> 股市大跌时，恐慌情绪升温，VIX 飙升；股市平稳上涨时，大家放松，VIX 回落。所以 VIX 常被当作股市的“反向晴雨表”——哀鸿遍野时它窜，歌舞升平时它趴。</p>
 <p><strong>2. 它只测“幅度”，不测“方向”。</strong> 这是新手最容易搞错的一点。<strong>VIX 高，只代表市场预期未来会“剧烈波动”，但它完全不告诉你是会大涨还是大跌。</strong> 理论上，一个准备暴涨的市场和一个准备暴跌的市场，都可能让 VIX 走高(虽然现实中高 VIX 多与下跌相伴)。</p>
 <blockquote>
 <p>生活类比：<strong>VIX 像天气预报里的“大风预警”，它只告诉你“接下来风会很大、很颠”，但不告诉你风往东刮还是往西刮。</strong> 它量的是“晃动的剧烈程度”，不是“晃向哪边”。</p>
@@ -3315,7 +3394,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p>生活类比：risk-on / risk-off 就像手里的“油门和刹车”。心情好、看得清路时猛踩油门(追风险)；突然起雾、看不清时猛踩刹车(躲进国债黄金)。<strong>整个市场，就是无数人同时踩油门或同时踩刹车的合力。</strong></p>
 </blockquote>
-<p>宏观事件的本质，很多时候就是在这两种模式间<strong>拨动市场的“集体情绪开关”</strong>。一份吓人的通胀数据、一场突发的地缘冲突，可能瞬间把市场从 risk-on 切到 risk-off——这时你会同时看到：股票大跌、国债被抢(收益率下降)、黄金上涨、VIX 飙升。这几个现象不是各自孤立，而是<strong>同一个“避险开关”被按下后的连锁反应</strong>。反过来，一个让市场松口气的好消息(通胀降温、美联储释放鸽派信号)，会把开关拨回 risk-on——股票回暖、避险资产回落、VIX 下降。</p>
+<p>宏观事件的本质，很多时候就是在这两种模式间<strong>拨动市场的“集体情绪开关”</strong>。一组急剧恶化的经济数据、一场突发的地缘冲突或金融风险事件，可能瞬间把市场从 risk-on 切到 risk-off——这时你会同时看到：股票大跌、国债被抢(收益率下降)、黄金上涨、VIX 飙升。这几个现象不是各自孤立，而是<strong>同一个“避险开关”被按下后的连锁反应</strong>。反过来，一个让市场松口气的好消息(通胀降温、美联储释放鸽派信号)，会把开关拨回 risk-on——股票回暖、避险资产回落、VIX 下降。</p>
 <blockquote>
 <p>一句话：<strong>学会从“现在市场是 risk-on 还是 risk-off”这个角度去看新闻，你就能把股、债、金、汇、VIX 这些看似零散的市场，理解成同一台情绪机器的几个仪表盘——它们是联动的。</strong></p>
 </blockquote>
@@ -3753,8 +3832,9 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <strong>③ 怎么收费？</strong> 是“一锤子买卖”还是“细水长流”(订阅/按量/抽佣/广告/利差)?
 <strong>④ 靠什么增长？</strong> 是涨价、新客户、用更多、新产品，还是靠买买买(并购)？哪一种？
 <strong>⑤ 优势在哪？</strong> 五条护城河——定价权、转换成本、网络效应、规模优势、无形资产——它占了哪几条？是在变宽还是变窄？
-<strong>⑥ 钱能落袋吗？</strong> 赚的利润，最终能不能变成实实在在的自由现金流，落进股东口袋？这六问，<strong>没有一个需要你会算账</strong>——但它们恰恰是决定一笔投资成败的根本。把生意讲成人话，是投资里最朴素、也最容易被忽略的基本功。等你把这门生意真正想透了，再翻开它的三张报表、算它的财务指标、给它估值——你会发现，那时候的数字对你而言，不再是天书，而是一个个“我早就预料到了”的注脚。</p>
+<strong>⑥ 钱能落袋吗？</strong> 赚的利润，最终能不能变成实实在在的自由现金流，落进股东口袋？</p>
 </blockquote>
+<p>这六问，<strong>没有一个需要你会算账</strong>——但它们恰恰是决定一笔投资成败的根本。把生意讲成人话，是投资里最朴素、也最容易被忽略的基本功。等你把这门生意真正想透了，再翻开它的三张报表、算它的财务指标、给它估值——你会发现，那时候的数字对你而言，不再是天书，而是一个个“我早就预料到了”的注脚。</p>
 <p>下一章(第 12 章)，我们就正式打开公司的“体检报告”——<strong>三张财务报表</strong>，看看怎么从那一堆密密麻麻的数字里，印证你在这一章里讲出来的那个生意故事。</p>
 <blockquote>
 <p>终极一句话：<strong>先把一家公司讲成你三句话能说清的生意，搞懂它卖什么给谁、怎么收钱、靠什么增长、护城河有多深、赚的钱能不能落袋——做到这一步，你已经超过了市场上大多数只盯着股价和市盈率的散户。</strong></p>
@@ -3866,7 +3946,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <p><strong>EPS = 净利润 ÷ 总股数</strong></p>
 </blockquote>
 <p>如果咖啡豆店净利润 100 万，总共发行了 100 万股，那 <strong>EPS = 1 元</strong>。</p>
-<p>EPS 是财报季最受关注的数字，因为它把“公司赚多少”换算成“每股赚多少”，方便和股价直接挂钩——下一章会学到的<strong>市盈率(P/E)</strong>，分母用的就是 EPS。每个财报季，华尔街分析师都会事先预测一个 EPS，等公司真公布时，大家比的是“<strong>实际比预期高了还是低了</strong>”(这就是所谓的“预期差”，本书后面专门有一章讲)。</p>
+<p>EPS 是财报季最受关注的数字，因为它把“公司赚多少”换算成“每股赚多少”，方便和股价直接挂钩——下一章会学到的<strong>市盈率(P/E)</strong>，分母用的就是 EPS。每个财报季，华尔街分析师都会事先预测一个 EPS，等公司真公布时，大家比的是“<strong>实际比预期高了还是低了</strong>”(这就是所谓的“预期差”，第 10 章已经专门讲过)。</p>
 <blockquote>
 <p>小心一个坑：公司有时会回购自己的股票(把流通股数变少)。分子(净利润)没怎么变，但分母(股数)变小了，EPS 照样能变好看。所以 EPS 涨了，不一定是真的更会赚钱了，也可能只是“切的份数变少了”。看到 EPS 增长时，多问一句：是分子做大了，还是分母做小了？</p>
 </blockquote>
@@ -3915,7 +3995,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ul>
 <p>这里要单独拎出一个最该盯紧的概念：<strong>有息负债(Interest-bearing Debt)</strong>——就是“<strong>需要付利息的债</strong>”，比如银行贷款、发行的债券。它和“应付账款”这种不用付利息的欠款不同。</p>
 <blockquote>
-<p>为什么单看有息负债？因为它直接和上一章讲的“利率总开关”挂钩。有息负债越多，<strong>利率一上升，公司付的利息就越重</strong>，利润被吃掉越多。一家手握大量现金、几乎没有有息负债的公司，在加息周期里就从容得多；反之，靠大量借债撑着的公司，加息时会很难受。这就是为什么“看负债”不能只看总额，要专门挑出“有息”的那部分。</p>
+<p>为什么单看有息负债？因为它直接和第 6 章讲的“利率总开关”挂钩。有息负债越多，<strong>利率一上升，公司付的利息就越重</strong>，利润被吃掉越多。一家手握大量现金、几乎没有有息负债的公司，在加息周期里就从容得多；反之，靠大量借债撑着的公司，加息时会很难受。这就是为什么“看负债”不能只看总额，要专门挑出“有息”的那部分。</p>
 </blockquote>
 <h3 id="c12-11">3.3 股东权益(Shareholders&#39; Equity)：真正属于股东的那块</h3>
 <p>把全部资产减去全部负债，剩下的就是<strong>股东权益(Shareholders&#39; Equity，也叫净资产、账面价值 Book Value)</strong>:</p>
@@ -3934,7 +4014,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <blockquote>
 <p><strong>净利润 ≠ 现金。一家公司可以账面上“很赚钱”，口袋里却没几个子儿，甚至活活被现金流断裂拖垮。</strong></p>
 </blockquote>
-<h3 id="c12-13">4.1 为什么“赚的钱”和“收到的钱”不一样？这是整张表的灵魂，务必讲透。原因主要有两个：</h3>
+<h3 id="c12-13">4.1 为什么“赚的钱”和“收到的钱”不一样？</h3>
+<p>这是整张表的灵魂，务必讲透。原因主要有两个：</p>
 <p><strong>原因一：权责发生制(应计制，Accrual Accounting)。</strong> 会计记账有个规则：<strong>只要货卖出去了、服务提供了，哪怕钱还没到账，也算这一期的收入。</strong> 咖啡豆店把 100 万的豆子发给客户、约定“季末付款”，这 100 万当场就计入利润表收入、贡献了净利润。可现金还躺在客户那儿(变成了资产负债表上的“应收账款”)。<strong>利润有了，现金还没来。</strong></p>
 <p><strong>原因二：有些“花掉的钱”和“记的费用”时间错位。</strong> 公司花 1000 万买了台能用 10 年的机器，现金当场就出去了，但利润表上不会一次性扣 1000 万，而是分 10 年、每年扣 100 万(这叫<strong>折旧 Depreciation</strong>)。于是那 9 年里，利润表每年“扣”了 100 万费用，<strong>却没有真的再花一分现金</strong>——折旧是一笔“纸面费用”，不流出现金。</p>
 <blockquote>
@@ -4023,7 +4104,7 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 <h3 id="c12-22">红旗五：商誉急剧膨胀</h3>
 <p>资产负债表上的商誉(还记得吗？那是溢价收购别人时多付的“白条”)占总资产比重很大、或者增长很快。</p>
 <blockquote>
-<p>为什么是警讯：商誉膨胀，往往意味着公司在<strong>不断高价收购</strong>来“买增长”——而不是靠自己的生意内生增长。高价买来的东西，一旦被收购的业务不及预期，就要做<strong>商誉减值(Goodwill Impairment)</strong>：一笔性认账“当初买贵了”，这会在某个季度突然砸出一个巨亏。商誉占比过高的公司，头上始终悬着这把“减值之剑”。</p>
+<p>为什么是警讯：商誉膨胀，往往意味着公司在<strong>不断高价收购</strong>来“买增长”——而不是靠自己的生意内生增长。高价买来的东西，一旦被收购的业务不及预期，就要做<strong>商誉减值(Goodwill Impairment)</strong>：一次性认账“当初买贵了”，这会在某个季度突然砸出一个巨亏。商誉占比过高的公司，头上始终悬着这把“减值之剑”。</p>
 </blockquote>
 <h3 id="c12-23">红旗六：短期债务集中到期(且现金不够还)</h3>
 <p>资产负债表上，<strong>一年内到期的债务</strong>很大，而账上现金和经营现金流明显不足以覆盖。</p>
@@ -4075,7 +4156,8 @@ ETF 持仓公开、能随时买卖，符合美股“信息透明 + 做市商保�
 </ul>
 <hr>
 <h2 id="c13-1">第一部分：六个通用维度——给任何公司都要量的“基础项”</h2>
-<h2 id="c13-2">一、增长：这家公司在变大，还是在变小？增长是看一家公司最直觉的维度——<strong>生意是越做越大，还是停滞甚至萎缩？</strong> 但“增长”这两个字，坑特别多，我们慢慢拆。</h2>
+<h2 id="c13-2">一、增长：这家公司在变大，还是在变小？</h2>
+<p>增长是看一家公司最直觉的维度——<strong>生意是越做越大，还是停滞甚至萎缩？</strong> 但“增长”这两个字，坑特别多，我们慢慢拆。</p>
 <h3 id="c13-3">三个最常看的“增长对象”</h3>
 <p>不同的“增长”，含金量天差地别：</p>
 <div class="table-wrap"><table>
@@ -4133,7 +4215,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>提醒：<strong>增长本身不分好坏，关键是“增长的质量”和“能不能持续”。</strong> 烧钱换来的、靠并购堆的、靠涨价硬撑的增长，和靠产品力、靠用户黏性自然长出来的增长，完全是两码事。</p>
 </blockquote>
 <hr>
-<h2 id="c13-6">二、盈利能力：每做 100 块生意，能留下几块钱？营收再大，不赚钱也白搭。<strong>盈利能力(Profitability)</strong> 这一维度，看的就是“做 100 块的生意，最后能落下多少利润”。核心是三个“利润率(margin)”，它们像剥洋葱一样，从外到里一层层往下扒。</h2>
+<h2 id="c13-6">二、盈利能力：每做 100 块生意，能留下几块钱？</h2>
+<p>营收再大，不赚钱也白搭。<strong>盈利能力(Profitability)</strong> 这一维度，看的就是“做 100 块的生意，最后能落下多少利润”。核心是三个“利润率(margin)”，它们像剥洋葱一样，从外到里一层层往下扒。</p>
 <h3 id="c13-7">三层利润率，层层往下扒</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -4184,7 +4267,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p><strong>坑三：小心“调整后(Adjusted)”利润的化妆。</strong>
 公司财报里经常给一个“调整后利润(Adjusted Earnings)”或“Non-GAAP”利润，意思是“我们把一些我们认为不该算的东西排除掉之后，赚了更多”。有时合理(剔除真正一次性的项目)，有时是<strong>把经常性的开支包装成一次性的</strong>来美化业绩。看到“调整后”，一定要去看它到底调掉了什么。(GAAP 指美国通用会计准则 Generally Accepted Accounting Principles，是官方标准口径；Non-GAAP 是公司自己定义的口径。)</p>
 <hr>
-<h2 id="c13-9">三、效率：公司用“本钱”赚钱的本事有多高？前面看的是“利润占营收多少”，但还有个更深的问题：<strong>公司为了赚这些钱，占用了多少本钱(资本)?</strong> 同样赚 1 个亿，A 公司只投了 5 亿本钱，B 公司投了 50 亿，显然 A 的“资本效率”高 10 倍。这一维度，看的就是<strong>回报率(Return)</strong>。</h2>
+<h2 id="c13-9">三、效率：公司用“本钱”赚钱的本事有多高？</h2>
+<p>前面看的是“利润占营收多少”，但还有个更深的问题：<strong>公司为了赚这些钱，占用了多少本钱(资本)?</strong> 同样赚 1 个亿，A 公司只投了 5 亿本钱，B 公司投了 50 亿，显然 A 的“资本效率”高 10 倍。这一维度，看的就是<strong>回报率(Return)</strong>。</p>
 <h3 id="c13-10">ROE：股东每投 1 块钱，公司一年替你赚几毛？</h3>
 <p><strong>ROE(Return on Equity，净资产收益率)</strong> = 净利润 ÷ 股东权益。</p>
 <p>“股东权益(Equity)”通俗讲就是“公司真正属于股东的那部分家底”(总资产减掉总负债)。ROE 回答的是：<strong>股东投进去的每一块钱本金，公司一年能用它赚回多少。</strong></p>
@@ -4240,7 +4324,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>提醒：<strong>ROIC 持续高、稳定，是“好生意 + 宽护城河”的最强财务证据之一。</strong> 这也是为什么很多顶级投资者把 ROIC 看得比增长还重。</p>
 </blockquote>
 <hr>
-<h2 id="c13-13">四、现金：账面赚的钱，有几成是真金白银？利润表上写着“净赚 100 亿”，但这 100 亿真的进公司账户了吗？<strong>不一定。</strong> 财务里有句老话：<strong>“利润是观点，现金是事实(Profit is an opinion, cash is a fact)。”</strong> 利润里掺杂了大量会计估计和“应收账款(卖了货还没收到钱)”；现金是骗不了人的——账上有就是有，没有就是没有。这一维度，就是检验“赚的钱是不是真的”。</h2>
+<h2 id="c13-13">四、现金：账面赚的钱，有几成是真金白银？</h2>
+<p>利润表上写着“净赚 100 亿”，但这 100 亿真的进公司账户了吗？<strong>不一定。</strong> 财务里有句老话：<strong>“利润是观点，现金是事实(Profit is an opinion, cash is a fact)。”</strong> 利润里掺杂了大量会计估计和“应收账款(卖了货还没收到钱)”；现金是骗不了人的——账上有就是有，没有就是没有。这一维度，就是检验“赚的钱是不是真的”。</p>
 <h3 id="c13-14">经营现金流 / 净利润：利润的“含金量”</h3>
 <p>这是一个极其好用、却常被新手忽略的“打假神器”。</p>
 <ul>
@@ -4263,15 +4348,17 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>提醒：重资产行业(航空、电信、半导体制造)天生 CapEx 高，FCF 容易被吃掉；轻资产行业(软件、品牌)天生 FCF 充沛。所以 FCF 利润率也要在同行业内比。</p>
 </blockquote>
 <hr>
-<h2 id="c13-16">五、偿债能力：这家公司会不会被债压垮？一家公司经营再好，如果借了还不起的债，也可能在一次经济下行或利率上升时轰然倒塌(尤其在高利率环境下，这一点格外致命——回顾“利率总开关”那一章)。<strong>偿债能力(Solvency)</strong> 看的就是：<strong>它的债务，压不压得垮自己？</strong></h2>
-<h3 id="c13-17">净债务 / EBITDA：用几年的“现金生产力”能还清债？先拆名词：</h3>
+<h2 id="c13-16">五、偿债能力：这家公司会不会被债压垮？</h2>
+<p>一家公司经营再好，如果借了还不起的债，也可能在一次经济下行或利率上升时轰然倒塌(尤其在高利率环境下，这一点格外致命——回顾“利率总开关”那一章)。<strong>偿债能力(Solvency)</strong> 看的就是：<strong>它的债务，压不压得垮自己？</strong></p>
+<h3 id="c13-17">净债务 / EBITDA：用几年的“现金生产力”能还清债？</h3>
+<p>先拆名词：</p>
 <ul>
 <li><strong>净债务(Net Debt)= 总有息负债 − 手里的现金及等价物</strong>。为什么要减现金？因为账上趴着的现金可以随时拿去还债，所以真正的“净负担”是债务减掉现金。</li>
 <li><strong>EBITDA</strong>：全称 Earnings Before Interest, Taxes, Depreciation and Amortization，即<strong>“息税折旧摊销前利润”</strong>。说人话：从营业利润出发，把利息、税、以及“折旧和摊销”(这两项是账面费用，当期并不真花现金)都加回去。它是一个<strong>粗略代表“公司一年能产生多少经营现金”</strong> 的指标。</li>
 </ul>
 <p><strong>净债务 ÷ EBITDA</strong>，通俗讲就是“<strong>假设把全部经营现金都拿去还债，大概几年能还清</strong>”。</p>
 <blockquote>
-<p>经验参考：这个比值低于 1<del>2 倍，通常算稳健；到了 3</del>4 倍，债务负担已经不轻；5 倍以上，在生意波动或利率上升时就比较危险了。但同样要看行业——现金流极其稳定的行业(如公用事业、电信)能承受更高的杠杆，而周期性强、收入忽上忽下的行业，同样的杠杆就危险得多。</p>
+<p>经验参考：这个比值低于 1–2 倍，通常算稳健；到了 3–4 倍，债务负担已经不轻；5 倍以上，在生意波动或利率上升时就比较危险了。但同样要看行业——现金流极其稳定的行业(如公用事业、电信)能承受更高的杠杆，而周期性强、收入忽上忽下的行业，同样的杠杆就危险得多。</p>
 </blockquote>
 <h3 id="c13-18">EBITDA 的大坑：它不等于“能用来付利息的钱”</h3>
 <p>这是本节最该警惕的一点。<strong>EBITDA 把“折旧摊销”加回去了，听起来钱很多，但那些被加回去的东西，代表的是公司迟早要重新花钱去更新的设备、厂房。</strong> 查理·芒格(Charlie Munger)有句名言，大意是：“每次听到 EBITDA，你都应该在心里把它翻译成&#39;狗屁利润(bullshit earnings)&#39;”——意思是别被这个虚高的数字迷惑。</p>
@@ -4289,7 +4376,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>提醒：偿债类指标在<strong>利率上行周期</strong>尤其重要。低利率时大家拼命借便宜的债，看着没事；一旦利率抬升、债务到期要“借新还旧”，利息成本陡增，高杠杆公司会最先暴露问题。这也是为什么宏观利率和公司微观财务，是连在一起的。</p>
 </blockquote>
 <hr>
-<h2 id="c13-20">六、股东回报：公司赚了钱，怎么“还”给你？公司赚了钱、攥着大把自由现金流，接下来怎么处理这些钱，直接关系到你作为股东的回报。主要有两条路：<strong>分红</strong>和<strong>回购</strong>。</h2>
+<h2 id="c13-20">六、股东回报：公司赚了钱，怎么“还”给你？</h2>
+<p>公司赚了钱、攥着大把自由现金流，接下来怎么处理这些钱，直接关系到你作为股东的回报。主要有两条路：<strong>分红</strong>和<strong>回购</strong>。</p>
 <h3 id="c13-21">股息：直接发现金给你</h3>
 <p><strong>股息 / 分红(Dividend)</strong>：公司把一部分利润，以现金形式直接打给股东。</p>
 <ul>
@@ -4483,7 +4571,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
         <h1 id="chapter-title-14">估值：给公司称重，不是猜股价</h1>
       </header>
       <div class="chapter-body"><p>前面几章我们学会了从生意角度看懂一家公司(第 11 章)、读懂它的三张报表(第 12 章)、用几个比率给它的“体质”打分(第 13 章)。现在到了最让人又爱又怕的一步：<strong>这家公司，到底值多少钱？现在的股价，是贵了还是便宜了？</strong></p>
-<p>这一步叫<strong>估值(Valuation)</strong>。它常常被新手误解成“猜股价会涨到多少”——大错特错。估值不是算命，不是预测明天的价格，而是一件冷静得多的事：<strong>像在菜市场拎起一块肉掂量分量一样，给一家公司称一称&#39;它本身值多少&#39;</strong>，然后再回头看看市场标的价格，判断这个价格是离谱地高、还是难得地低，还是大致合理。</p>
+<p>这一步叫<strong>估值(Valuation)</strong>。它常常被新手误解成“猜股价会涨到多少”——大错特错。估值不是算命，不是预测明天的价格，而是一件冷静得多的事：<strong>像在菜市场拎起一块肉掂量分量一样，给一家公司称一称&#39;它本身值多少&#39;</strong>，然后再回头看看市场标出的价格，判断这个价格是离谱地高、还是难得地低，还是大致合理。</p>
 <blockquote>
 <p>一句话先记住：<strong>估值是给企业“称重”，不是给股价“算命”。</strong> 你称的是公司这门生意的价值(value)，而你在交易软件里看到的那个数字，是市场此刻的报价(price)。这两者经常不一样——而<strong>所有投资机会，本质上都来自“价值”和“价格”之间的缝隙</strong>。</p>
 </blockquote>
@@ -4590,7 +4678,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>这就是著名的“周期股 P/E 陷阱”:<strong>对周期股，低 P/E 往往是卖出信号(利润见顶)，高 P/E 反而可能是买入信号(利润见底)。</strong> 这和我们对普通公司“低 P/E 便宜、高 P/E 贵”的直觉完全相反。原因就在于：周期顶部的高利润是<strong>不可持续</strong>的，你用一个“虚高的、马上要崩”的利润去当分母，自然算出一个“假便宜”的 P/E。</p>
 </blockquote>
 <blockquote>
-<p>类比：这就像在荔枝大丰收、烂市贱卖的那个月去给一棵荔枝树估价，你按“这个月的产果量”去推算它一年值多少，会严重高估——因为你没意识到这个月是峰值，接下来要回落。</p>
+<p>类比：这就像在荔枝大丰收、产量冲到全年最高的那个月去给一棵荔枝树估价，你按“这个月的产果量”去推算它一年值多少，会严重高估——因为你没意识到这个月是峰值，接下来要回落。</p>
 </blockquote>
 <p>应对周期股，专业投资者会用<strong>“周期调整市盈率”</strong>的思路——不用某一年的利润，而用过去多年(比如 7–10 年)的<strong>平均利润</strong>来当分母，熨平波峰波谷。著名的 <strong>CAPE(Cyclically Adjusted P/E，周期调整市盈率，又称席勒市盈率 Shiller P/E)</strong> 就是用整个标普 500 指数过去 10 年的通胀调整后平均利润来算的，常被用来判断整个美股市场是否整体偏贵。</p>
 <h3 id="c14-6">3.3 P/E 还有几个“用不了”的场景</h3>
@@ -4609,7 +4697,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <blockquote>
 <p>类比：你买一套挂牌 300 万、但还背着 100 万房贷的二手房。你要“完整拥有”这套房，实际付出的是 300 万房款 + 替房主还掉 100 万贷款 = 400 万；但如果这房里还放着房主留下的 20 万现金归你，那就再减 20 万。<strong>EV 就是这个“连债务一起接手、再扣掉现金”的真实总代价。</strong> 而股票市值，只相当于那 300 万挂牌价——它没算上你还要替公司背的债。</p>
 </blockquote>
-<p><strong>EBITDA(息税折旧摊销前利润，Earnings Before Interest, Taxes, Depreciation and Amortization)</strong>：第 12 章见过它。简单说，就是把净利润“还原”——<strong>把利息、税、折旧、摊销这四样全都加回去之前的利润</strong>。</p>
+<p><strong>EBITDA(息税折旧摊销前利润，Earnings Before Interest, Taxes, Depreciation and Amortization)</strong>：第 12 章见过它。简单说，就是把净利润“还原”——<strong>把利息、税、折旧、摊销这四样全都加回去之后的利润</strong>。</p>
 <blockquote>
 <p>为什么要加回这四样？核心目的是<strong>剔除“资本结构”和“会计政策”造成的差异，只看生意本身的赚钱能力</strong>:</p>
 <ul>
@@ -4654,7 +4742,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </blockquote>
 <hr>
 <h2 id="c14-9">六、自由现金流收益率 FCF Yield：把视角翻过来</h2>
-<p>第 12 章我们认识了<strong>自由现金流(FCF,Free Cash Flow)= 经营现金流 − 资本开支</strong>，它是“公司刨掉一切必须的开销后，真正能自由支配的真金白银”。<strong>自由现金流收益率(FCF Yield，自由现金流收益率)</strong> 就是把它和市值挂钩的估值指标：</p>
+<p>第 12 章我们认识了<strong>自由现金流(FCF,Free Cash Flow)= 经营现金流 − 资本开支</strong>，它是“公司刨掉一切必须的开销后，真正能自由支配的真金白银”。<strong>自由现金流收益率(FCF Yield)</strong> 就是把它和市值挂钩的估值指标：</p>
 <blockquote>
 <p><strong>FCF Yield = 每年自由现金流 ÷ 总市值</strong>(也可以用“每股自由现金流 ÷ 股价”)</p>
 </blockquote>
@@ -4686,7 +4774,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </ol>
 <p>听起来很科学、很精确，对吧？但这里藏着 DCF 最大的悖论，也是新手最容易被它“精确感”迷惑的地方：</p>
 <blockquote>
-<p><strong>DCF 的输出极其精确，但它的输入极其主观。</strong> 你对“未来增长率”和“贴现率”哪怕只动一点点，最终算出的价值就会天差地别——这就是俗称的 <strong>“垃圾进，垃圾出”(Garbage In, Garbage Out)</strong>。比如，把永续增长率从 2% 改成 3%、把贴现率从 9% 改成 8%，算出的公司价值可能直接翻倍。一个模型，只要稍微调调假设，就能算出你想要的任何结论。</p>
+<p><strong>DCF 的输出极其精确，但它的输入极其主观。</strong> 你对“未来增长率”和“贴现率”哪怕只动一点点，最终算出的价值就会天差地别——这就是俗称的 <strong>“垃圾进，垃圾出”(Garbage In, Garbage Out)</strong>。比如，把永续增长率从 2% 改成 3%、把贴现率从 9% 改成 8%，算出的公司价值就可能高出四五成。一个模型，只要稍微调调假设，就能算出你想要的任何结论。</p>
 </blockquote>
 <p>正因如此，真正的高手用 DCF，从来不是为了得到那个“精确到几美分”的最终数字。这一章我最想纠正你的一个观念是：</p>
 <blockquote>
@@ -4881,7 +4969,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </ol>
 </blockquote>
 <blockquote>
-<p>凯恩斯有句话送给所有学估值的人：<strong>“宁要模糊的正确，不要精确的错误。”</strong> 估值的全部修养，就在于此——你永远不可能精确算出一家公司值多少钱，但你完全可以判断出“它现在大概是明显贵了、明显便宜了，还是说不清”。<strong>而&#39;说不清&#39;的时候，选择不动手，本身就是估值能力的一部分。</strong></p>
+<p>有句常被归在凯恩斯名下的话，送给所有学估值的人：<strong>“宁要模糊的正确，不要精确的错误。”</strong> 估值的全部修养，就在于此——你永远不可能精确算出一家公司值多少钱，但你完全可以判断出“它现在大概是明显贵了、明显便宜了，还是说不清”。<strong>而&#39;说不清&#39;的时候，选择不动手，本身就是估值能力的一部分。</strong></p>
 </blockquote>
 <p>下一章，我们会把估值放进一套完整的<strong>财报研究流程</strong>里——从拿到一份财报，到读懂、算指标、估值、下判断，走一遍真实的研究动作，把前面学的所有零件，组装成一条你自己能反复使用的流水线。</p>
 </div>
@@ -5072,8 +5160,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <blockquote>
 <p><strong>13F 的三大硬伤：</strong></p>
 <ol>
-<li><strong>严重滞后：</strong> 13F 允许在季度结束后<strong>最多 45 天</strong>才提交，<strong>你看到的是“最多三个半月以前”的持仓快照</strong>。大佬可能在你看到时早就把那只股票卖光了。</li>
-<li><strong>严重不全：</strong> 13F <strong>只披露美股多头仓位</strong>——<strong>不含做空(short)、现金、期权真实意图、外国股票、债券</strong>。你看到的只是人家整个棋局的一小块，他可能同时用期权对冲了下跌风险，而 13F 完全看不到这层。</li>
+<li><strong>严重滞后：</strong> 13F 允许在季度结束后<strong>最多 45 天</strong>才提交，<strong>你看到的是“一个半月以前”的季度末持仓快照，其中的买卖动作最早可能发生在四个半月以前</strong>。大佬可能在你看到时早就把那只股票卖光了。</li>
+<li><strong>严重不全：</strong> 13F <strong>只披露美股多头仓位</strong>——<strong>不含做空(short)、现金、期权真实意图、外国股票、债券</strong>。你看到的只是人家整个棋局的一小块，他可能同时用做空或场外衍生品对冲了下跌风险，而 13F 完全看不到这层。</li>
 <li><strong>不知动机和成本：</strong> 你不知道他<strong>什么价位买的、为什么买、打算拿多久、占组合多大比重</strong>。照抄一个你完全不懂逻辑的仓位，非常危险。</li>
 </ol>
 </blockquote>
@@ -5153,7 +5241,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <blockquote>
 <p><strong>核心心法：开场白是“演讲”，问答环节才是“答辩”。</strong> 开场陈述是公司想让你听到的版本，字斟句酌、滴水不漏。<strong>真正的金子在 Q&amp;A</strong>——尖锐的分析师会追问那些管理层不想细说的问题，而<strong>人在即兴回答、被反复追问时，语气、闪躲、回避，会暴露书面文件里看不到的真相。</strong></p>
 </blockquote>
-<h3 id="c15-16">为什么 CFO 的回答尤其值得盯？电话会上回答问题的主要是 CEO 和 CFO。<strong>CEO(首席执行官)</strong>通常是公司的“首席推销员”，擅长讲愿景、用激情感染你——这是本职，但也意味着他的话天然偏乐观。</h3>
+<h3 id="c15-16">为什么 CFO 的回答尤其值得盯？</h3>
+<p>电话会上回答问题的主要是 CEO 和 CFO。<strong>CEO(首席执行官)</strong>通常是公司的“首席推销员”，擅长讲愿景、用激情感染你——这是本职，但也意味着他的话天然偏乐观。</p>
 <p>而 <strong>CFO(首席财务官，Chief Financial Officer)</strong>不一样。<strong>他是管钱、管数字、管账本的人，职业本能是严谨和保守。</strong> 当分析师追问那些具体、量化、绕不开的问题——“下季度毛利率指引为什么下调？”“获客成本是不是在上升？”“自由现金流为什么和利润背离？”——这些<strong>没法靠激情和愿景蒙混过去，必须用具体数字回答</strong>，而具体数字是不会撒谎的。</p>
 <blockquote>
 <p><strong>为什么 CFO 的回答更能暴露压力？</strong> 因为：</p>
@@ -5181,7 +5270,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p><strong>因为股价反映的是未来，不是过去。</strong> 一只股票今天的价格，本质上是市场对它<strong>未来所有现金流</strong>的预期(这正是第 14 章估值的核心逻辑)。当季那点已赚到的钱，在公司发财报前，市场早就<strong>猜得八九不离十、并体现在股价里了</strong>(这就是第 4-5 章讲的“提前定价，price in”)。</p>
 <p>所以财报发布时，真正的“新信息”不在已被猜到的当季数字里，<strong>而在管理层对未来的指引里</strong>。当季业绩是“上次考了多少”、大多已被 price in、对股价影响较小；指引是“下次能考多少”、才是真正的新信息、对股价往往是决定性的。<strong>指引一变，市场对这家公司未来的整个估值，就要重新计算。</strong></p>
 <h3 id="c15-20">真实案例：Meta——“过去考得好不算数”</h3>
-<p>最经典的教材来自 Meta(Facebook 母公司)2024 年第一季度财报。当时它交出的当季成绩单<strong>相当漂亮</strong>：营收同比大增约 27%，每股收益、净利润都<strong>超出了华尔街的预期</strong>(净利润几乎翻倍)。按“业绩超预期”的朴素逻辑，股价该涨才对。</p>
+<p>最经典的教材来自 Meta(Facebook 母公司)2024 年第一季度财报。当时它交出的当季成绩单<strong>相当漂亮</strong>：营收同比大增约 27%，每股收益、净利润都<strong>超出了华尔街的预期</strong>(净利润同比增长一倍多)。按“业绩超预期”的朴素逻辑，股价该涨才对。</p>
 <p><strong>结果呢？财报发布后，Meta 盘后股价暴跌超过 15%。</strong></p>
 <p>为什么？<strong>因为问题出在“指引”上：</strong> 管理层一方面给出的<strong>下季度营收指引偏弱</strong>(低于分析师预期)，另一方面<strong>大幅上调了当年的资本开支(capital expenditure)预算</strong>——也就是说，<strong>未来要花更多的钱(主要投向 AI 基础设施)，但能带回多少收入却说得偏保守。</strong></p>
 <blockquote>
@@ -5427,7 +5516,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </ul>
 <hr>
 <h2 id="c16-14">六、马克·米勒维尼：成长动量，但风险永远排第一</h2>
-<p>马克·米勒维尼(<strong>Mark Minervini</strong>)，美国投资冠军赛冠军，代表作《超级强势股》。他是典型的<strong>成长股 + 趋势/动量交易者</strong>，和价值路数几乎是两个世界。这套<strong>最容易被新手只学一半就受伤</strong>。</p>
+<p>马克·米勒维尼(<strong>Mark Minervini</strong>)，美国投资冠军赛冠军，代表作《股票魔法师》(Trade Like a Stock Market Wizard)。他是典型的<strong>成长股 + 趋势/动量交易者</strong>，和价值路数几乎是两个世界。这套<strong>最容易被新手只学一半就受伤</strong>。</p>
 <h3 id="c16-15">该学的硬核结构</h3>
 <p><strong>1. 成长 + 动量 + 相对强度。</strong> 他找的是<strong>业绩在加速、股价强于大盘</strong>的领涨股。两个关键词：</p>
 <blockquote>
@@ -5514,7 +5603,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <li><strong>执行者未必是议员本人。</strong> 很多其实是配偶或委托的顾问做的，动机可能就是普通的资产配置，根本没什么“内幕”。</li>
 <li><strong>“内幕”是误解，且违法。</strong> 真利用未公开重大信息交易，那是<strong>内幕交易(insider trading)，本身就是犯罪</strong>。STOCK 法案本意恰恰是<strong>约束和曝光</strong>这种行为，而非给你“抄内幕”的渠道。把它当荐股信号，是从根上理解错了。</li>
 </ul>
-<h3 id="c16-21">那正确用法是什么？它有价值，但价值<strong>不在“抄单”，而在“研究”</strong>。正确姿势：把它当成<strong>研究政策敏感行业的一条线索</strong>，而非实时买卖信号——</h3>
+<h3 id="c16-21">那正确用法是什么？</h3>
+<p>它有价值，但价值<strong>不在“抄单”，而在“研究”</strong>。正确姿势：把它当成<strong>研究政策敏感行业的一条线索</strong>，而非实时买卖信号——</p>
 <ul>
 <li><strong>当“政策风向”的研究起点，不是买卖指令。</strong> 若你发现某段时间，多位与国防、医疗、半导体相关委员会的议员集中买卖了某个<strong>行业</strong>的股票，这或许提示：<strong>这行业近期可能有重要的政策、立法或预算变动值得研究。</strong> 你该顺线索去研究<strong>整个行业的政策环境</strong>(补贴、监管、采购、关税……)，而不是闭眼抄具体那一只。</li>
 <li><strong>关注“行业/主题”，而非“个股时点”。</strong> 因为有滞后，具体到某只股票的买卖时点早已失效；但“哪些<strong>政策敏感行业</strong>正受立法者关注”这种<strong>慢变量</strong>，滞后几十天影响不大，反而有研究价值。</li>
@@ -5538,7 +5628,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <blockquote>
 <p>这一整章其实只说一件事：<strong>投资是一门“自己对自己负责”的手艺。</strong> 你可以、也应该向最聪明的人学他们看世界的“结构”，但没有谁的“答案”能替你做决定。把大师的结构内化成你自己的系统，再用纪律执行它——这才是这本书想带你走的路。</p>
 </blockquote>
-<p>下一章(第 17 章)，我们从“向谁学”转到“从哪获取信息”：有了好框架，还得有干净可靠的信息源来喂养它——我们会一起梳理 SEC EDGAR、公司财报、电话会，以及如何辨别信息可信度，搭起你自己的“信息食谱”。</p>
+<p>下一章(第 17 章)，我们从“向谁学”转到“从哪获取信息”：有了好框架，还得有干净可靠的信息源来喂养它——我们会一起看社媒和 X 上的信息该怎么用：它适合帮你发现线索、理解叙事、定位原始资料，却不能当事实来源和买卖信号。</p>
 </div>
     </article>
     <article class="chapter" id="chapter-17">
@@ -5640,7 +5730,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p><strong>他们提供什么：</strong> <strong>最快的速度</strong>把刚发生的事(财报发布、监管处罚、突发事件)推到你眼前。纯速度，基本不带观点。</p>
 <p><strong>能用于：</strong> <strong>不错过时效性强的事件</strong>。在信息就是金钱的市场里，知道“发生了”本身有价值。</p>
 <p><strong>不能用于：</strong> <strong>替代核实</strong>。越快的消息越容易出错或失真，“快”和“准”经常打架。第一条快讯往往只是个标题，细节和真相要等原文。</p>
-<p><strong>怎么核验：</strong> 顺着消息回到<strong>官方源头</strong>——公司自己的新闻稿(通常在公司官网的 Investor Relations 投资者关系页)、SEC 的 8-K 文件(公司发生重大事件时必须当即提交的“突发事件报告”)、或权威通讯社的完整报道，而不是停在那条 140 字的快讯上。</p>
+<p><strong>怎么核验：</strong> 顺着消息回到<strong>官方源头</strong>——公司自己的新闻稿(通常在公司官网的 Investor Relations 投资者关系页)、SEC 的 8-K 文件(公司发生重大事件后通常须在四个工作日内提交的“重大事件公告”)、或权威通讯社的完整报道，而不是停在那条 140 字的快讯上。</p>
 <h3 id="c17-10">6. 行业从业者(Industry Insider)</h3>
 <p><strong>他们提供什么：</strong> 某个具体行业里<strong>真正干活的人</strong>的视角——工程师、医生、销售、采购……他们对自己行业的“地面真相”有外人没有的体感。比如一个芯片工程师对某项技术是不是真突破的判断，常常比分析师更靠谱。</p>
 <p><strong>能用于：</strong> 获得<strong>财报里看不到的质化(定性)信息</strong>——产品到底好不好用、客户真实反馈、行业里大家私下怎么评价某家公司。这是“软情报”，极其宝贵。</p>
@@ -5652,7 +5742,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <hr>
 <h2 id="c17-11">三、一条帖子的“五问过滤器”</h2>
 <p>分清账号类型是“宏观治理”。但每一条具体帖子飞到你眼前时，你还需要一个<strong>当场就能用的快速过滤器</strong>。下面这五个问题，养成习惯后几秒钟就能在脑子里过一遍，能帮你拦下绝大多数有毒信息。</p>
-<h3 id="c17-12">第一问：这是事实、观点，还是营销？这三样东西的“含金量”天差地别，但在帖子里经常被故意混在一起。</h3>
+<h3 id="c17-12">第一问：这是事实、观点，还是营销？</h3>
+<p>这三样东西的“含金量”天差地别，但在帖子里经常被故意混在一起。</p>
 <ul>
 <li><strong>事实(Fact):</strong> 可被独立核实的客观陈述。“某公司昨天发布了财报，营收 X 亿”——这能去原始文件查证。</li>
 <li><strong>观点(Opinion):</strong> 个人的判断和预测。“我觉得这公司被低估了”——这是看法，不是事实，可能对也可能错。</li>
@@ -5664,19 +5755,22 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <h3 id="c17-13">第二问：他披露利益冲突了吗？</h3>
 <p>“利益冲突(Conflict of Interest)”大白话就是：<strong>他从你的行动里能不能捞到好处？</strong> 如果一个人<strong>自己重仓了某只股票</strong>还到处喊它好，他就有动机让更多人来抬轿子(这种行为甚至可能违法，叫“拉高出货 pump and dump”)。</p>
 <p>正经的分享者会<strong>主动披露</strong>:“利益披露：我持有该股仓位”。看到这种披露，不是说他一定不可信，而是说<strong>你要把他的话当成“屁股决定脑袋”的话来打折</strong>。最危险的恰恰是<strong>该披露而不披露</strong>的——他装成中立第三方，其实在替自己的仓位喊话。</p>
-<h3 id="c17-14">第三问：有没有时间尺度和失效条件？一个负责任的判断，一定会说清楚<strong>“这个看法在什么时间范围内成立、在什么情况下就不成立了”</strong>。</h3>
+<h3 id="c17-14">第三问：有没有时间尺度和失效条件？</h3>
+<p>一个负责任的判断，一定会说清楚<strong>“这个看法在什么时间范围内成立、在什么情况下就不成立了”</strong>。</p>
 <ul>
 <li>有时间尺度：“我认为未来 2-3 年这家公司……”——明确了赌的是中期还是短期。</li>
 <li>有失效条件(行话叫“if I&#39;m wrong”):“如果下季度营收增速跌破 X%，我的逻辑就错了。”——他给自己设了“认错的标准”。</li>
 </ul>
 <p><strong>只有结论、没有时间尺度和失效条件的判断，是不可证伪的废话。</strong> “这股要涨”——什么时候涨？涨到哪？什么情况下你承认看错？都没有的话，他怎么说都对(涨了说我对，跌了说“还没到时候”)，这种话对你毫无价值。</p>
-<h3 id="c17-15">第四问：他只晒成功，还是有完整记录？这是分辨真高手和“事后诸葛亮”的照妖镜。</h3>
-<p>人有个天性叫“幸存者偏差(Survivorship Bias)”——<strong>只展示赢的那几把，把输的悄悄删掉</strong>。一个人天天截图“我又抓住一个翻倍”，你看着觉得他神了，但你不知道他背后还有九次亏损没发出来。</p>
+<h3 id="c17-15">第四问：他只晒成功，还是有完整记录？</h3>
+<p>这是分辨真高手和“事后诸葛亮”的照妖镜。</p>
+<p>这里有个陷阱叫“幸存者偏差(Survivorship Bias)”——<strong>你只能看到被晒出来的赢，看不到被悄悄删掉的输</strong>，于是高估了他的胜率。一个人天天截图“我又抓住一个翻倍”，你看着觉得他神了，但你不知道他背后还有九次亏损没发出来。</p>
 <blockquote>
 <p>类比：赌场门口总有人举着“我赢了一百万”的照片狂欢，但那些输光走人的人不会站那儿拍照。你只看到赢家，会严重高估“赢”的概率。</p>
 </blockquote>
 <p>真正可信的人，要么<strong>公开完整的、可追溯的记录</strong>(包括做错的、亏钱的)，要么<strong>坦诚谈论自己的失误</strong>。一个从不认错、只晒战绩的账号，数学上几乎不可能是因为他真的那么神。</p>
-<h3 id="c17-16">第五问：去掉作者名和粉丝数，论证还成立吗？这是终极一问，也是最能锻炼独立思考的一问。</h3>
+<h3 id="c17-16">第五问：去掉作者名和粉丝数，论证还成立吗？</h3>
+<p>这是终极一问，也是最能锻炼独立思考的一问。</p>
 <p>把帖子里“谁说的”“他多少万粉”“他多大牌”统统盖住，<strong>只看赤裸裸的逻辑和证据本身</strong>——这个结论是被数据和推理支撑起来的，还是仅仅因为“是他说的所以信”?</p>
 <p>后者有个名字叫“诉诸权威(Appeal to Authority)”——<strong>因为说话的人有名，就默认他对</strong>。但市场里没有谁永远对，再大的大佬也会错得离谱。<strong>好的论证，换个无名小卒来说，依然成立；烂的论证，挂再大的名头，也还是烂的。</strong></p>
 <blockquote>
@@ -5714,12 +5808,12 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <p>类比：你看到“菜市场刚成交了一大笔猪肉”。这能说明猪肉要涨吗？完全不能——你不知道是“有人急着抢猪肉(看涨)”还是“有人急着甩货(看跌)”。一笔成交，买卖双方各赌一个方向。</p>
 </blockquote>
 <p><strong>2. 这可能只是一个组合策略的“一条腿”。</strong>
-专业玩家很少光秃秃地买一个 Call，他们做的是<strong>多腿组合(spread，价差/价差策略)</strong>——同时买一个、卖一个，组合成一个特定的“形状”来表达更精细的观点(比如“温和看涨但不看暴涨”)。期权流可能只播出了<strong>其中一条腿</strong>(那个最大、最显眼的)，把另一条腿(可能是反向的)藏起来了。<strong>你看到的“看涨”，拼上没播出来的那条腿，真实含义可能是中性甚至看跌。</strong></p>
+专业玩家很少光秃秃地买一个 Call，他们做的是<strong>多腿组合(spread，价差策略)</strong>——同时买一个、卖一个，组合成一个特定的“形状”来表达更精细的观点(比如“温和看涨但不看暴涨”)。期权流可能只播出了<strong>其中一条腿</strong>(那个最大、最显眼的)，把另一条腿(可能是反向的)藏起来了。<strong>你看到的“看涨”，拼上没播出来的那条腿，真实含义可能是中性甚至看跌。</strong></p>
 <blockquote>
 <p>类比：你只看到有人买了一大堆“左脚的鞋”，就断定他要疯狂走路。但他可能同时退掉了一堆“右脚的鞋”——这俩动作合起来，根本不是你以为的意思。只看一条腿，等于看半句话。</p>
 </blockquote>
 <p><strong>3. 这可能是“对冲(Hedge)”，而不是“下注”。</strong>
-“对冲”大白话就是<strong>买保险</strong>。一个手里持有大量某公司股票的机构(或者做市商)，为了<strong>防止股价大跌</strong>，可能会买入大量看跌期权(Put)当保险——这恰恰说明他<strong>担心跌</strong>，不是看涨。反过来，一个做空了股票的人，可能买入 Call 来<strong>给自己的空头仓位上保险</strong>——他买 Call 不是因为看涨，而是怕万一暴涨被轧空。<strong>所以“买 Call”完全可能是一个看空者在买保险。</strong></p>
+“对冲”大白话就是<strong>买保险</strong>。一个手里持有大量某公司股票的机构(或者做市商)，为了<strong>防止股价大跌</strong>，可能会买入大量看跌期权(Put)当保险——这恰恰说明他<strong>担心跌</strong>，想给手里的股票上保险，并不是在押注下跌。反过来，一个做空了股票的人，可能买入 Call 来<strong>给自己的空头仓位上保险</strong>——他买 Call 不是因为看涨，而是怕万一暴涨被轧空。<strong>所以“买 Call”完全可能是一个看空者在买保险。</strong></p>
 <blockquote>
 <p>类比：你邻居买了一份巨额火灾险，你能推断“他盼着房子着火”吗？恰恰相反，他是<strong>怕</strong>着火才买保险。期权很多时候就是这种“保险”，方向和直觉正好拧着。</p>
 </blockquote>
@@ -5728,7 +5822,8 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <blockquote>
 <p>类比：看到银行门口排长队，你不知道是大家在<strong>存钱</strong>还是在<strong>取钱</strong>——方向截然相反，但“门口很多人”这个现象一模一样。</p>
 </blockquote>
-<h3 id="c17-21">那期权流到底还有没有用？有用，但用法只有一个：<strong>当“异动雷达”，不当“方向罗盘”。</strong></h3>
+<h3 id="c17-21">那期权流到底还有没有用？</h3>
+<p>有用，但用法只有一个：<strong>当“异动雷达”，不当“方向罗盘”。</strong></p>
 <ul>
 <li><strong>能用：</strong> “这只股票上突然出现不寻常的大额期权活动” → 提示你“这里可能有事，去查查基本面、查查有没有临近的财报或催化剂”。把它当成一个<strong>让你去做功课的起点</strong>。</li>
 <li><strong>不能用：</strong> 直接从“大额 Call”推出“有大佬看涨，我也跟着买”。这中间缺失的是意图(买/卖)、结构(单腿/组合)、目的(下注/对冲)、方向(开仓/平仓)——<strong>这四样你全都不知道，凭什么跟？</strong></li>
@@ -5779,7 +5874,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </tr>
 </tbody></table></div>
 <p>最后两条单独说一下。</p>
-<p><strong>“刻意去看反方观点”</strong> 防的是“信息茧房(Filter Bubble)”——平台的算法会不断推给你<strong>你爱看的东西</strong>，你一旦买了某只股票，刷到的全是说它好的，越看越坚定，完全屏蔽了风险信号。对抗它的唯一办法，是<strong>主动、刻意地去搜索“反对的声音”</strong>，逼自己听不舒服的话。</p>
+<p><strong>“刻意去看反方观点”</strong> 防的是“信息茧房(Information Cocoon)”——平台的算法会不断推给你<strong>你爱看的东西</strong>，你一旦买了某只股票，刷到的全是说它好的，越看越坚定，完全屏蔽了风险信号。对抗它的唯一办法，是<strong>主动、刻意地去搜索“反对的声音”</strong>，逼自己听不舒服的话。</p>
 <p><strong>“把情绪起伏当警报”</strong> 是因为：<strong>社媒的商业模式就是靠激发你的情绪来留住你</strong>，越极端的内容传播越广。所以当一条帖子让你心跳加速、手开始痒的那一刻，恰恰是你<strong>最该把手机放下、什么都先别做</strong>的时刻。情绪是好交易的敌人，而社媒是情绪的放大器。</p>
 <blockquote>
 <p><strong>全章一句话收束：</strong> 社媒是这个时代最强的“信息发现器”，也是最强的“判断力腐蚀剂”。聪明的用法是<strong>让它帮你发现线索、理解叙事、找到原文，然后在你冷静地读完一手数据、过完五问过滤器之后，自己做决定</strong>。它永远是你的雷达和地图，<strong>永远不是你的方向盘</strong>。把这条边界守住，你就已经赢过了市场上绝大多数被帖子牵着走的人。</p>
@@ -5839,11 +5934,11 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </blockquote>
 <p>下面逐层讲透。</p>
 <h3 id="c18-2">第 0 层：能力圈——只在你看得懂的地方下注</h3>
-<p><strong>能力圈(Circle of Competence)</strong> 是巴菲特的合伙人查理·芒格(Charlie Munger)反复强调的概念，意思特别朴素：<strong>你真正能理解、能判断的领域是有边界的。边界以内你有优势，迈出去你只是在赌。</strong></p>
+<p><strong>能力圈(Circle of Competence)</strong> 是巴菲特和他的合伙人查理·芒格(Charlie Munger)反复强调的概念，意思特别朴素：<strong>你真正能理解、能判断的领域是有边界的。边界以内你有优势，迈出去你只是在赌。</strong></p>
 <blockquote>
 <p>类比：能力圈就像你熟悉的“自家小区”——哪家面馆好吃、哪栋楼采光好，你门儿清，因为你天天生活在这儿；可一到陌生城市，你连东南西北都摸不准。<strong>投资也一样：你能看懂一门生意怎么赚钱、靠什么护城河维持、未来会不会被颠覆，你就在圈内；看不懂，就在圈外。</strong></p>
 </blockquote>
-<p>能力圈的关键不在于“圈有多大”，而在于<strong>你清不清楚自己的边界在哪</strong>。芒格有句名言：重要的不是能力圈多大，而是你知道它的边界。一个只看得懂三个行业、却老老实实只在这三个行业里下注的人，长期能跑赢一个什么都敢碰、什么都一知半解的人。</p>
+<p>能力圈的关键不在于“圈有多大”，而在于<strong>你清不清楚自己的边界在哪</strong>。巴菲特在 1996 年致股东信里说过：能力圈有多大并不重要，重要的是知道它的边界在哪。一个只看得懂三个行业、却老老实实只在这三个行业里下注的人，长期能跑赢一个什么都敢碰、什么都一知半解的人。</p>
 <p>具体怎么用？在漏斗最顶端，先问自己几个问题，任何一个答不上来，就直接划掉，不用进下一层：</p>
 <ul>
 <li>这家公司<strong>靠卖什么赚钱</strong>？我能用一句话给小学生讲明白吗？</li>
@@ -6085,8 +6180,9 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <li><strong>它对纪律和心理的要求是变态级的</strong>。几秒内做决策、机械止损、不被连续亏损击垮情绪，需要长期专业训练。而<strong>大量研究指向同一结论：绝大多数做日内的散户，长期是亏钱的</strong>，能持续盈利的是极少数。</li>
 </ul>
 <blockquote>
-<p>划重点：<strong>这一章对日内交易的态度很明确——对 99% 的普通读者，它不是一个该考虑的选项。</strong> 讲清它是什么、对手是谁，不是教你去做，恰恰是让你<strong>清醒地远离</strong>它华丽的诱惑。被“日内暴富”故事吸引时，先问自己：你凭什么，能在一个挤满专业杀手的牌桌上持续赢钱？三套系统方法迥异，却都把“纪律”放第一位——它们各自对抗的是不同的人性弱点：长期投资要你在恐慌和贪婪中“按住不动”，波段/趋势要你“机械止损、截断亏损”，日内/短线要你“瞬间执行、绝对冷静”。</p>
+<p>划重点：<strong>这一章对日内交易的态度很明确——对 99% 的普通读者，它不是一个该考虑的选项。</strong> 讲清它是什么、对手是谁，不是教你去做，恰恰是让你<strong>清醒地远离</strong>它华丽的诱惑。被“日内暴富”故事吸引时，先问自己：你凭什么，能在一个挤满专业杀手的牌桌上持续赢钱？</p>
 </blockquote>
+<p>三套系统方法迥异，却都把“纪律”放第一位——它们各自对抗的是不同的人性弱点：长期投资要你在恐慌和贪婪中“按住不动”，波段/趋势要你“机械止损、截断亏损”，日内/短线要你“瞬间执行、绝对冷静”。</p>
 <blockquote>
 <p>一句话：<strong>任何交易系统的失败，十有八九不是方法不行，而是执行者破坏了纪律(第 20 章会专门讲这些“行为陷阱”)。</strong> 先记住：<strong>选定一套系统，就意味着接受它的纪律；接受不了那套纪律，就别选那套系统。</strong></p>
 </blockquote>
@@ -6532,7 +6628,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 <ul>
 <li>某只 AI 概念股一个月涨了 80%，社交媒体全在晒收益，你终于忍不住在第 80% 那天满仓杀入——结果它就是高点。</li>
 <li>市场恐慌大跌，新闻铺天盖地“崩盘”“见底遥遥无期”，你跟着所有人一起割肉离场——结果割在了地板上。</li>
-<li>“别人贪婪时你贪婪，别人恐惧时你恐惧”——巴菲特那句名言(“别人贪婪我恐惧，别人恐惧我贪婪”)之所以传世，正是因为它<strong>反人性</strong>，绝大多数人做不到。</li>
+<li>这就是典型的“别人贪婪时你也贪婪，别人恐惧时你也恐惧”。巴菲特那句名言(“别人贪婪我恐惧，别人恐惧我贪婪”)之所以传世，正是因为它<strong>反人性</strong>，绝大多数人做不到。</li>
 </ul>
 <h3 id="c20-5">1.4 怎么对治</h3>
 <ul>
@@ -6577,7 +6673,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </tbody></table></div>
 <p>这三个动作合起来，有个生动的说法叫<strong>“截断利润、让亏损奔跑”</strong>——和正确的“让利润奔跑、截断亏损”恰好完全相反。这就是为什么损失厌恶被称为散户的头号杀手。</p>
 <blockquote>
-<p>重点区分两个词：<strong>浮亏(paper loss / 账面亏损)</strong>是“现在卖会亏，但你没卖，股票还在你手里，只是数字难看”;<strong>实亏(realized loss / 已实现亏损)</strong>是“你真的卖了，钱真的少了”。<strong>恐慌性割肉最大的危害，就是亲手把浮亏变成实亏。</strong> 只要你不卖，浮亏永远有机会随价格回升而消失；一旦卖了，就彻底坐实。</p>
+<p>重点区分两个词：<strong>浮亏(paper loss / 账面亏损)</strong>是“现在卖会亏，但你没卖，股票还在你手里，只是数字难看”;<strong>实亏(realized loss / 已实现亏损)</strong>是“你真的卖了，钱真的少了”。<strong>恐慌性割肉最大的危害，就是亲手把浮亏变成实亏。</strong> 如果你拿的是基本面没变的好公司或宽基指数，不卖，浮亏还有机会随价格回升而消失；在恐慌里卖了，就彻底坐实。(这不等于“死扛”：买入逻辑已经被证伪的个股，该走就得走。)</p>
 </blockquote>
 <h3 id="c20-10">2.4 怎么对治</h3>
 <ul>
@@ -6708,7 +6804,7 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </ul>
 <hr>
 <h2 id="c20-25">六、把经验变成系统：投资复盘与交易日志</h2>
-<p>讲完了六大类陷阱，你可能会想：“道理我都懂了，可临场还是会犯啊。”——对，光“知道”没用，因为这些偏差是本能。要真正进步，必须有一套机制，把每一次经验(尤其是教训)沉淀下来、变成你自己的“操作系统”。这套机制就是<strong>复盘(review)</strong> 和 <strong>交易日志(trading journal / investment journal)</strong>。</p>
+<p>讲完了前面这五节陷阱，你可能会想：“道理我都懂了，可临场还是会犯啊。”——对，光“知道”没用，因为这些偏差是本能。要真正进步，必须有一套机制，把每一次经验(尤其是教训)沉淀下来、变成你自己的“操作系统”。这套机制就是<strong>复盘(review)</strong> 和 <strong>交易日志(trading journal / investment journal)</strong>。</p>
 <h3 id="c20-26">6.1 为什么必须写下来</h3>
 <p>人的记忆是会“自我美化”的——前面说过的自我归因偏差，会让你记住赢、忘掉输，记住“我当时就觉得会涨”，忘掉“其实我当时纯属瞎蒙”。<strong>只有当时白纸黑字记下来的东西，事后才赖不掉。</strong> 交易日志的核心作用，就是给你的决策“录像”，让你能事后客观地复盘：<strong>到底是判断对了，还是只是运气好？是判断错了，还是只是运气差？</strong></p>
 <blockquote>
@@ -6837,21 +6933,101 @@ EPS = 净利润 ÷ 股数。如果公司净利润根本没增长，但它<strong
 </blockquote>
 </div>
     </article>
-      <footer class="footer"><b>先建立系统，再寻找机会。</b>本指南为认知科普与知识整理，不构成任何投资、税务或法律建议；市场有风险，具体决策请结合自身情况并以官方与专业意见为准。资料与制度口径以最新官方发布为准。</footer>
+      <footer class="footer"><b>先建立系统，再寻找机会。</b>本指南为认知科普与知识整理，不构成任何投资、税务或法律建议；市场有风险，具体决策请结合自身情况并以官方与专业意见为准。资料与制度口径以最新官方发布为准。<a class="hj-home hj-home-foot" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></footer>
     </div>
   </main>
   <script>
     const root=document.documentElement, sidebar=document.getElementById('sidebar');
-    document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;localStorage.setItem('us-theme',n)};
-    root.dataset.theme=localStorage.getItem('us-theme')||'light';
+    document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('us-theme',n)}catch(e){}};
+    root.dataset.theme=root.dataset.theme||'light';
     document.getElementById('top').onclick=()=>scrollTo({top:0,behavior:'auto'});
     document.getElementById('menu').onclick=()=>sidebar.classList.toggle('open');
     document.querySelectorAll('.toc-link').forEach(a=>a.onclick=()=>sidebar.classList.remove('open'));
     addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(h?scrollY/h*100:0)+'%'},{passive:true});
-    const links=[...document.querySelectorAll('.toc-link')], byId=new Map(links.map(a=>[a.hash.slice(1),a]));
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&byId.has(e.target.id)){links.forEach(a=>a.classList.remove('active'));byId.get(e.target.id).classList.add('active')}}),{rootMargin:'-8% 0px -82% 0px'});
-    document.querySelectorAll('h1[id^=chapter-title]').forEach(h=>io.observe(h));
-    document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value)window.find(e.target.value,false,false,true,false,false,false)});
+    document.getElementById('search').addEventListener('keydown',e=>{const i=e.target,nf=document.getElementById('hj-nf');if(nf)nf.hidden=true;if(e.key!=='Enter'||e.isComposing||!i.value)return;const v=i.value;i.value='';const ok=typeof window.find==='function'&&window.find(v,false,false,true,false,false,false);i.value=v;if(!ok){if(nf)nf.hidden=false}else if(matchMedia('(max-width:920px)').matches)sidebar.classList.remove('open')});
   </script>
+  <script id="hj-cfg">window.HJ={side:'.sidebar',open:'open',openOn:'side',btn:'#menu',bp:920,scrim:true,heads:'h1[id],h2[id]',toc:'.toc-link',active:'active',chapter:'article.chapter',sub:true,fab:true}</script>
+<script id="hj-patch-js">
+(function(){var d=document,C=window.HJ||{},$=function(s){return s&&d.querySelector(s)},
+$$=function(s){return [].slice.call(d.querySelectorAll(s))};
+
+/* 1 表格：进入视口时才测量，加滚动提示 + 键盘可滚 */
+if('IntersectionObserver' in window){var tio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var w=e.target;tio.unobserve(w);
+  function u(){var o=w.scrollWidth-w.clientWidth;w.classList.toggle('hj-scroll',o>4);w.classList.toggle('hj-end',w.scrollLeft>=o-4);
+    if(o>4){w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','可左右滚动的表格')}}
+  w.addEventListener('scroll',u,{passive:true});u()})},{rootMargin:'300px'});
+  $$('.table-wrap,.tw,.qt-wrap').forEach(function(w){tio.observe(w)})}
+
+/* 目录内滚动：只动目录容器，不动页面 */
+function reveal(a,center){var t=a&&a.closest&&a.closest('.toc');if(!t)return;
+  var r=a.getBoundingClientRect(),q=t.getBoundingClientRect();
+  if(center)t.scrollTop+=r.top-q.top-q.height/2;
+  else if(r.top<q.top+8)t.scrollTop-=q.top+8-r.top;
+  else if(r.bottom>q.bottom-8)t.scrollTop+=r.bottom-q.bottom+8}
+
+/* 2 抽屉：不改原有开关逻辑，只监听 class 变化，补 inert / aria / 遮罩 / Esc */
+var side=$(C.side),btn=$(C.btn);
+if(side&&btn){var host=C.openOn==='body'?d.body:side,mq=matchMedia('(max-width:'+C.bp+'px)'),scrim=null;
+  if(C.scrim){scrim=d.createElement('div');scrim.className='hj-scrim';scrim.hidden=true;d.body.appendChild(scrim)}
+  var isOpen=function(){return host.classList.contains(C.open)},
+  sync=function(){var o=isOpen(),m=mq.matches;btn.setAttribute('aria-expanded',o);side.inert=m&&!o;
+    if(scrim)scrim.hidden=!(m&&o);
+    if(m&&o)reveal(side.querySelector('.'+(C.active||'active')),true)},
+  close=function(){if(mq.matches&&isOpen())btn.click()};
+  new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['class']});
+  if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+  sync();
+  if(scrim)scrim.onclick=close;
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  side.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.hj-sub a');if(a)host.classList.remove(C.open)})}
+
+/* 3 当前位置：二分查找当前标题 → 章节高亮 + 当前章小节列表 + 地址栏 hash + 记住位置 */
+var heads=$$(C.heads||'h1[id],h2[id]'),links={},cur=null,curCh=null,subBox=null,subLinks={},moved=false,busy=false,
+    K='hj-pos:'+location.pathname,fab=null,A=C.active||'active';
+if(C.toc)$$(C.toc).forEach(function(a){var h=a.getAttribute('href')||'';if(h.charAt(0)==='#')links[h.slice(1)]=a});
+if(C.fab){fab=d.createElement('button');fab.type='button';fab.className='hj-fab';fab.textContent='↑';
+  fab.setAttribute('aria-label','回到顶部');fab.onclick=function(){scrollTo(0,0)};d.body.appendChild(fab)}
+function find(){var lo=0,hi=heads.length-1,a=-1;while(lo<=hi){var m=(lo+hi)>>1;
+  if(heads[m].getBoundingClientRect().top<=120){a=m;lo=m+1}else hi=m-1}return a<0?null:heads[a]}
+function chapOf(h){var art=C.chapter&&h&&h.closest?h.closest(C.chapter):null;
+  if(!art)return h&&links[h.id]?{key:h.id,art:null}:null;
+  var t=art.querySelector('h1[id]');return t&&links[t.id]?{key:t.id,art:art}:null}
+function setChap(c){var key=c?c.key:null;if(key===curCh)return;
+  if(curCh&&links[curCh]){links[curCh].classList.remove(A);links[curCh].removeAttribute('aria-current')}
+  if(subBox){subBox.remove();subBox=null}subLinks={};curCh=key;if(!c)return;
+  var a=links[key];a.classList.add(A);a.setAttribute('aria-current','location');
+  if(C.sub&&c.art){var hs=[].slice.call(c.art.querySelectorAll('h2[id]'));
+    if(hs.length){subBox=d.createElement('div');subBox.className='hj-sub';
+      hs.forEach(function(h){var s=d.createElement('a');s.href='#'+h.id;s.textContent=h.textContent.trim();subBox.appendChild(s);subLinks[h.id]=s});
+      a.parentNode.insertBefore(subBox,a.nextSibling)}}}
+function tick(){busy=false;if(fab)fab.classList.toggle('on',scrollY>innerHeight*1.5);
+  var h=find();if(h===cur)return;cur=h;
+  setChap(chapOf(h));
+  var on=subBox&&subBox.querySelector('.on');if(on){on.classList.remove('on');on.removeAttribute('aria-current')}
+  var s=h&&subLinks[h.id];if(s){s.classList.add('on');s.setAttribute('aria-current','location')}
+  if(!side||!side.inert)reveal(s||(curCh&&links[curCh]));
+  if(h&&moved){try{history.replaceState(null,'','#'+h.id);localStorage.setItem(K,h.id)}catch(e){}}}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(tick)}},{passive:true});
+['wheel','touchstart','keydown'].forEach(function(t){addEventListener(t,function(){moved=true},{passive:true,once:true})});
+addEventListener('hashchange',function(){cur=undefined;tick()});tick();
+
+/* 4 加载完成后把深链重新对齐一次（用户已动过就不抢） */
+addEventListener('load',function(){if(location.hash&&!moved){var t;try{t=d.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}t&&t.scrollIntoView()}});
+
+/* 5 继续阅读：无 hash 进入且有记录时，给一个 8 秒的提示条 */
+try{var id=!location.hash&&localStorage.getItem(K),t=id&&d.getElementById(id);
+  if(t){var r=d.createElement('button');r.type='button';r.className='hj-resume';
+    r.textContent='继续阅读：'+t.textContent.trim().slice(0,24);
+    r.onclick=function(){moved=true;t.scrollIntoView();r.remove()};d.body.appendChild(r);setTimeout(function(){r.remove()},8000)}}catch(e){}
+
+/* 6 全库统一主题偏好 */
+new MutationObserver(function(){try{localStorage.setItem('hj-theme',d.documentElement.dataset.theme)}catch(e){}})
+  .observe(d.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* 7 打印前展开所有折叠块 */
+addEventListener('beforeprint',function(){$$('details').forEach(function(x){x.open=true})});
+})();
+</script>
 </body>
 </html>
